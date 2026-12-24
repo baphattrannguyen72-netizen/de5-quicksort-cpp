@@ -1,0 +1,298 @@
+============================================================
+  THONG TIN MOI TRUONG & PHIEN BAN MA NGUON (COMMIT)
+============================================================
+  Thoi gian chay : 2026-12-24 15:39:32
+  He dieu hanh   : Microsoft Windows (x64)
+  So luong CPU   : 16 logical cores
+  Bo nho RAM     : 15.7 GB
+  Trinh bien dich: MSVC 1952 (C++17, Release /O2)
+  Git Branch     : master
+  Git Commit     : ed36d82052f718fe0ba82dd8c950fc9d94c53f51
+  Working Tree   : modified
+
+[UNIT TESTS] ALL PASSED (10 thuat toan sap xep + 4 bai LeetCode)
+
+============================================================
+  BAT DAU THUC NGHIEM SO SANH QUICKSORT, MERGESORT, HEAPSORT
+  Ngon ngu: C++17 | BaseSeed = 42
+  StandardSizes (all 10 algos)   : 1000, 2000, 5000, 10000
+  ExtendedSizes (non-O(n^2) only): 25000, 50000
+============================================================
+
+--- Dataset: Ngau nhien (Random) ---
+  [n =  1000, repeats = 7]
+    QS-Fix-Lom    | time=   0.037 ms | cmp=     10,416 | swap=      5,441 | depth=  6
+    QS-Fix-Hoa    | time=   0.028 ms | cmp=     15,267 | swap=      2,350 | depth=  6
+    QS-Rnd-Lom    | time=   0.033 ms | cmp=     11,030 | swap=      5,375 | depth=  6
+    QS-Rnd-Hoa    | time=   0.035 ms | cmp=     14,224 | swap=      3,075 | depth=  6
+    QS-Mot-Lom    | time=   0.035 ms | cmp=     10,680 | swap=      5,265 | depth=  6
+    QS-Mot-Hoa    | time=   0.030 ms | cmp=     16,355 | swap=      3,035 | depth=  7
+    QS-Rnd-3Way   | time=   0.042 ms | cmp=     16,702 | swap=     10,775 | depth=  7
+    QS-Mot-3Way   | time=   0.036 ms | cmp=     14,484 | swap=      8,683 | depth=  7
+    MergeSort     | time=   0.027 ms | cmp=      9,341 | swap=      9,323 | depth= 10
+    HeapSort      | time=   0.016 ms | cmp=     16,862 | swap=      9,104 | depth=  1
+  [n =  2000, repeats = 7]
+    QS-Fix-Lom    | time=   0.070 ms | cmp=     23,479 | swap=     12,003 | depth=  7
+    QS-Fix-Hoa    | time=   0.096 ms | cmp=     33,777 | swap=      5,225 | depth=  7
+    QS-Rnd-Lom    | time=   0.087 ms | cmp=     25,089 | swap=     13,338 | depth=  7
+    QS-Rnd-Hoa    | time=   0.106 ms | cmp=     31,936 | swap=      6,755 | depth=  7
+    QS-Mot-Lom    | time=   0.074 ms | cmp=     24,181 | swap=     12,005 | depth=  7
+    QS-Mot-Hoa    | time=   0.084 ms | cmp=     36,495 | swap=      6,506 | depth=  7
+    QS-Rnd-3Way   | time=   0.102 ms | cmp=     39,993 | swap=     26,388 | depth=  6
+    QS-Mot-3Way   | time=   0.087 ms | cmp=     33,335 | swap=     19,978 | depth=  7
+    MergeSort     | time=   0.060 ms | cmp=     20,767 | swap=     20,594 | depth= 11
+    HeapSort      | time=   0.040 ms | cmp=     37,727 | swap=     20,184 | depth=  1
+  [n =  5000, repeats = 5]
+    QS-Fix-Lom    | time=   0.217 ms | cmp=     68,164 | swap=     38,997 | depth=  7
+    QS-Fix-Hoa    | time=   0.263 ms | cmp=     95,764 | swap=     14,591 | depth=  8
+    QS-Rnd-Lom    | time=   0.246 ms | cmp=     67,083 | swap=     33,168 | depth=  8
+    QS-Rnd-Hoa    | time=   0.311 ms | cmp=     85,842 | swap=     18,368 | depth=  8
+    QS-Mot-Lom    | time=   0.222 ms | cmp=     67,625 | swap=     33,144 | depth=  8
+    QS-Mot-Hoa    | time=   0.266 ms | cmp=     95,642 | swap=     17,983 | depth=  9
+    QS-Rnd-3Way   | time=   0.285 ms | cmp=    107,289 | swap=     69,480 | depth=  7
+    QS-Mot-3Way   | time=   0.253 ms | cmp=     93,912 | swap=     58,314 | depth=  8
+    MergeSort     | time=   0.180 ms | cmp=     58,272 | swap=     58,286 | depth= 13
+    HeapSort      | time=   0.123 ms | cmp=    107,591 | swap=     56,996 | depth=  1
+  [n = 10000, repeats = 5]
+    QS-Fix-Lom    | time=   0.457 ms | cmp=    150,045 | swap=     81,343 | depth=  9
+    QS-Fix-Hoa    | time=   0.518 ms | cmp=    210,182 | swap=     31,245 | depth=  9
+    QS-Rnd-Lom    | time=   0.506 ms | cmp=    165,143 | swap=     81,236 | depth=  8
+    QS-Rnd-Hoa    | time=   0.606 ms | cmp=    206,728 | swap=     38,070 | depth=  8
+    QS-Mot-Lom    | time=   0.458 ms | cmp=    147,741 | swap=     74,817 | depth=  9
+    QS-Mot-Hoa    | time=   0.513 ms | cmp=    207,667 | swap=     37,861 | depth=  9
+    QS-Rnd-3Way   | time=   0.546 ms | cmp=    230,142 | swap=    151,899 | depth=  8
+    QS-Mot-3Way   | time=   0.536 ms | cmp=    210,058 | swap=    131,215 | depth=  8
+    MergeSort     | time=   0.398 ms | cmp=    126,489 | swap=    126,567 | depth= 14
+    HeapSort      | time=   0.310 ms | cmp=    235,611 | swap=    124,359 | depth=  1
+
+--- Dataset: Da sap xep (Sorted) ---
+  [n =  1000, repeats = 7]
+    QS-Fix-Lom    | time=   0.182 ms | cmp=    499,500 | swap=      1,998 | depth=  1
+    QS-Fix-Hoa    | time=   0.195 ms | cmp=    501,498 | swap=          0 | depth=  1
+    QS-Rnd-Lom    | time=   0.018 ms | cmp=     11,260 | swap=      1,000 | depth=  6
+    QS-Rnd-Hoa    | time=   0.024 ms | cmp=     15,231 | swap=      1,422 | depth=  6
+    QS-Mot-Lom    | time=   0.008 ms | cmp=      9,009 | swap=      1,022 | depth=  9
+    QS-Mot-Hoa    | time=   0.010 ms | cmp=     13,802 | swap=      1,332 | depth=  9
+    QS-Rnd-3Way   | time=   0.023 ms | cmp=     17,568 | swap=     11,258 | depth=  6
+    QS-Mot-3Way   | time=   0.020 ms | cmp=     46,716 | swap=     23,494 | depth=  5
+    MergeSort     | time=   0.004 ms | cmp=        999 | swap=          0 | depth= 10
+    HeapSort      | time=   0.015 ms | cmp=     17,583 | swap=      9,708 | depth=  1
+  [n =  2000, repeats = 7]
+    QS-Fix-Lom    | time=   0.685 ms | cmp=  1,999,000 | swap=      3,998 | depth=  1
+    QS-Fix-Hoa    | time=   0.782 ms | cmp=  2,002,998 | swap=          0 | depth=  1
+    QS-Rnd-Lom    | time=   0.036 ms | cmp=     23,444 | swap=      1,924 | depth=  7
+    QS-Rnd-Hoa    | time=   0.049 ms | cmp=     33,817 | swap=      2,884 | depth=  7
+    QS-Mot-Lom    | time=   0.016 ms | cmp=     20,010 | swap=      2,046 | depth= 10
+    QS-Mot-Hoa    | time=   0.020 ms | cmp=     29,606 | swap=      2,664 | depth= 10
+    QS-Rnd-3Way   | time=   0.053 ms | cmp=     36,024 | swap=     23,922 | depth=  7
+    QS-Mot-3Way   | time=   0.049 ms | cmp=    130,985 | swap=     66,014 | depth=  5
+    MergeSort     | time=   0.007 ms | cmp=      1,999 | swap=          0 | depth= 11
+    HeapSort      | time=   0.034 ms | cmp=     39,159 | swap=     21,300 | depth=  1
+  [n =  5000, repeats = 5]
+    QS-Fix-Lom    | time=   4.375 ms | cmp= 12,497,500 | swap=      9,998 | depth=  1
+    QS-Fix-Hoa    | time=   4.490 ms | cmp= 12,507,498 | swap=          0 | depth=  1
+    QS-Rnd-Lom    | time=   0.090 ms | cmp=     71,781 | swap=      4,926 | depth=  8
+    QS-Rnd-Hoa    | time=   0.124 ms | cmp=     95,599 | swap=      7,216 | depth=  8
+    QS-Mot-Lom    | time=   0.055 ms | cmp=     57,726 | swap=      5,904 | depth= 11
+    QS-Mot-Hoa    | time=   0.046 ms | cmp=     80,819 | swap=      6,664 | depth= 11
+    QS-Rnd-3Way   | time=   0.141 ms | cmp=    109,869 | swap=     72,426 | depth=  8
+    QS-Mot-3Way   | time=   0.160 ms | cmp=    511,641 | swap=    257,826 | depth=  6
+    MergeSort     | time=   0.022 ms | cmp=      4,999 | swap=          0 | depth= 13
+    HeapSort      | time=   0.099 ms | cmp=    112,126 | swap=     60,932 | depth=  1
+  [n = 10000, repeats = 5]
+    QS-Fix-Lom    | time=  16.362 ms | cmp= 49,995,000 | swap=     19,998 | depth=  1
+    QS-Fix-Hoa    | time=  17.747 ms | cmp= 50,014,998 | swap=          0 | depth=  1
+    QS-Rnd-Lom    | time=   0.224 ms | cmp=    172,118 | swap=      9,906 | depth=  8
+    QS-Rnd-Hoa    | time=   0.253 ms | cmp=    199,803 | swap=     14,462 | depth=  8
+    QS-Mot-Lom    | time=   0.074 ms | cmp=    125,439 | swap=     11,808 | depth= 12
+    QS-Mot-Hoa    | time=   0.097 ms | cmp=    171,645 | swap=     13,332 | depth= 12
+    QS-Rnd-3Way   | time=   0.263 ms | cmp=    224,562 | swap=    148,692 | depth=  8
+    QS-Mot-3Way   | time=   0.384 ms | cmp=  1,433,630 | swap=    721,760 | depth=  6
+    MergeSort     | time=   0.052 ms | cmp=      9,999 | swap=          0 | depth= 14
+    HeapSort      | time=   0.202 ms | cmp=    244,460 | swap=    131,956 | depth=  1
+
+--- Dataset: Sap xep nguoc (Reversed) ---
+  [n =  1000, repeats = 7]
+    QS-Fix-Lom    | time=   0.192 ms | cmp=    499,500 | swap=      1,498 | depth=  1
+    QS-Fix-Hoa    | time=   0.198 ms | cmp=    501,998 | swap=        500 | depth=  1
+    QS-Rnd-Lom    | time=   0.018 ms | cmp=     10,455 | swap=      5,170 | depth=  6
+    QS-Rnd-Hoa    | time=   0.023 ms | cmp=     14,648 | swap=      1,926 | depth=  6
+    QS-Mot-Lom    | time=   0.019 ms | cmp=     15,773 | swap=      9,084 | depth=  8
+    QS-Mot-Hoa    | time=   0.010 ms | cmp=     13,812 | swap=      1,830 | depth=  9
+    QS-Rnd-3Way   | time=   0.030 ms | cmp=     16,325 | swap=     10,920 | depth=  6
+    QS-Mot-3Way   | time=   0.017 ms | cmp=     35,161 | swap=     18,152 | depth=  6
+    MergeSort     | time=   0.020 ms | cmp=      5,931 | swap=      9,976 | depth= 10
+    HeapSort      | time=   0.014 ms | cmp=     15,965 | swap=      8,316 | depth=  1
+  [n =  2000, repeats = 7]
+    QS-Fix-Lom    | time=   0.768 ms | cmp=  1,999,000 | swap=      2,998 | depth=  1
+    QS-Fix-Hoa    | time=   0.759 ms | cmp=  2,003,998 | swap=      1,000 | depth=  1
+    QS-Rnd-Lom    | time=   0.038 ms | cmp=     24,927 | swap=     11,880 | depth=  6
+    QS-Rnd-Hoa    | time=   0.053 ms | cmp=     31,877 | swap=      3,884 | depth=  7
+    QS-Mot-Lom    | time=   0.031 ms | cmp=     36,537 | swap=     21,088 | depth=  9
+    QS-Mot-Hoa    | time=   0.019 ms | cmp=     29,621 | swap=      3,666 | depth= 10
+    QS-Rnd-3Way   | time=   0.048 ms | cmp=     35,708 | swap=     24,334 | depth=  7
+    QS-Mot-3Way   | time=   0.039 ms | cmp=     97,231 | swap=     49,882 | depth=  6
+    MergeSort     | time=   0.040 ms | cmp=     12,863 | swap=     21,952 | depth= 11
+    HeapSort      | time=   0.029 ms | cmp=     35,964 | swap=     18,708 | depth=  1
+  [n =  5000, repeats = 5]
+    QS-Fix-Lom    | time=   4.753 ms | cmp= 12,497,500 | swap=      7,498 | depth=  1
+    QS-Fix-Hoa    | time=   4.742 ms | cmp= 12,509,998 | swap=      2,500 | depth=  1
+    QS-Rnd-Lom    | time=   0.114 ms | cmp=     69,719 | swap=     29,558 | depth=  8
+    QS-Rnd-Hoa    | time=   0.178 ms | cmp=     90,771 | swap=      9,670 | depth=  8
+    QS-Mot-Lom    | time=   0.091 ms | cmp=    107,325 | swap=     62,892 | depth= 11
+    QS-Mot-Hoa    | time=   0.051 ms | cmp=     80,837 | swap=      9,166 | depth= 11
+    QS-Rnd-3Way   | time=   0.155 ms | cmp=    101,029 | swap=     70,342 | depth=  8
+    QS-Mot-3Way   | time=   0.137 ms | cmp=    374,743 | swap=    191,418 | depth=  6
+    MergeSort     | time=   0.126 ms | cmp=     34,803 | swap=     61,808 | depth= 13
+    HeapSort      | time=   0.099 ms | cmp=    103,227 | swap=     53,436 | depth=  1
+  [n = 10000, repeats = 5]
+    QS-Fix-Lom    | time=  20.214 ms | cmp= 49,995,000 | swap=     14,998 | depth=  1
+    QS-Fix-Hoa    | time=  19.041 ms | cmp= 50,019,998 | swap=      5,000 | depth=  1
+    QS-Rnd-Lom    | time=   0.267 ms | cmp=    159,739 | swap=     63,424 | depth=  7
+    QS-Rnd-Hoa    | time=   0.285 ms | cmp=    195,367 | swap=     19,450 | depth=  8
+    QS-Mot-Lom    | time=   0.172 ms | cmp=    239,905 | swap=    140,544 | depth= 11
+    QS-Mot-Hoa    | time=   0.095 ms | cmp=    171,658 | swap=     18,330 | depth= 12
+    QS-Rnd-3Way   | time=   0.307 ms | cmp=    230,244 | swap=    160,032 | depth=  8
+    QS-Mot-3Way   | time=   0.341 ms | cmp=  1,042,838 | swap=    530,422 | depth=  7
+    MergeSort     | time=   0.261 ms | cmp=     74,607 | swap=    133,616 | depth= 14
+    HeapSort      | time=   0.229 ms | cmp=    226,682 | swap=    116,696 | depth=  1
+
+--- Dataset: Nhieu trung lap (Duplicates) ---
+  [n =  1000, repeats = 7]
+    QS-Fix-Lom    | time=   0.040 ms | cmp=     54,266 | swap=      3,115 | depth=  3
+    QS-Fix-Hoa    | time=   0.013 ms | cmp=     12,508 | swap=      3,952 | depth=  8
+    QS-Rnd-Lom    | time=   0.045 ms | cmp=     53,270 | swap=      2,851 | depth=  4
+    QS-Rnd-Hoa    | time=   0.021 ms | cmp=     12,195 | swap=      4,629 | depth=  8
+    QS-Mot-Lom    | time=   0.040 ms | cmp=     56,465 | swap=      2,577 | depth=  4
+    QS-Mot-Hoa    | time=   0.014 ms | cmp=     15,162 | swap=      4,549 | depth=  8
+    QS-Rnd-3Way   | time=   0.008 ms | cmp=      4,716 | swap=      1,975 | depth=  3
+    QS-Mot-3Way   | time=   0.007 ms | cmp=      4,945 | swap=      1,875 | depth=  3
+    MergeSort     | time=   0.027 ms | cmp=      9,133 | swap=      9,208 | depth= 10
+    HeapSort      | time=   0.016 ms | cmp=     15,885 | swap=      8,322 | depth=  1
+  [n =  2000, repeats = 7]
+    QS-Fix-Lom    | time=   0.132 ms | cmp=    205,651 | swap=      6,077 | depth=  4
+    QS-Fix-Hoa    | time=   0.027 ms | cmp=     26,780 | swap=      8,997 | depth= 10
+    QS-Rnd-Lom    | time=   0.137 ms | cmp=    208,011 | swap=      5,891 | depth=  3
+    QS-Rnd-Hoa    | time=   0.046 ms | cmp=     27,995 | swap=     10,182 | depth=  9
+    QS-Mot-Lom    | time=   0.130 ms | cmp=    211,849 | swap=      6,113 | depth=  3
+    QS-Mot-Hoa    | time=   0.028 ms | cmp=     32,268 | swap=     10,119 | depth=  9
+    QS-Rnd-3Way   | time=   0.020 ms | cmp=     16,041 | swap=      7,230 | depth=  2
+    QS-Mot-3Way   | time=   0.016 ms | cmp=      9,248 | swap=      3,797 | depth=  3
+    MergeSort     | time=   0.060 ms | cmp=     20,068 | swap=     20,390 | depth= 11
+    HeapSort      | time=   0.034 ms | cmp=     35,444 | swap=     18,501 | depth=  1
+  [n =  5000, repeats = 5]
+    QS-Fix-Lom    | time=   0.659 ms | cmp=  1,268,914 | swap=     14,085 | depth=  3
+    QS-Fix-Hoa    | time=   0.085 ms | cmp=     79,350 | swap=     25,180 | depth= 10
+    QS-Rnd-Lom    | time=   0.667 ms | cmp=  1,263,805 | swap=     12,519 | depth=  3
+    QS-Rnd-Hoa    | time=   0.144 ms | cmp=     73,602 | swap=     28,826 | depth= 10
+    QS-Mot-Lom    | time=   0.665 ms | cmp=  1,283,386 | swap=     14,574 | depth=  3
+    QS-Mot-Hoa    | time=   0.107 ms | cmp=     87,012 | swap=     28,551 | depth= 11
+    QS-Rnd-3Way   | time=   0.050 ms | cmp=     27,405 | swap=     10,484 | depth=  2
+    QS-Mot-3Way   | time=   0.056 ms | cmp=     24,811 | swap=      9,917 | depth=  3
+    MergeSort     | time=   0.176 ms | cmp=     56,603 | swap=     57,655 | depth= 13
+    HeapSort      | time=   0.114 ms | cmp=    100,038 | swap=     51,894 | depth=  1
+  [n = 10000, repeats = 5]
+    QS-Fix-Lom    | time=   2.323 ms | cmp=  5,034,335 | swap=     25,037 | depth=  3
+    QS-Fix-Hoa    | time=   0.232 ms | cmp=    161,497 | swap=     55,817 | depth= 11
+    QS-Rnd-Lom    | time=   2.340 ms | cmp=  5,041,622 | swap=     25,054 | depth=  3
+    QS-Rnd-Hoa    | time=   0.325 ms | cmp=    161,898 | swap=     62,517 | depth= 11
+    QS-Mot-Lom    | time=   2.336 ms | cmp=  5,065,640 | swap=     28,140 | depth=  3
+    QS-Mot-Hoa    | time=   0.202 ms | cmp=    192,000 | swap=     61,572 | depth= 11
+    QS-Rnd-3Way   | time=   0.113 ms | cmp=     63,710 | swap=     24,887 | depth=  3
+    QS-Mot-3Way   | time=   0.096 ms | cmp=     67,509 | swap=     25,761 | depth=  2
+    MergeSort     | time=   0.369 ms | cmp=    122,448 | swap=    125,441 | depth= 14
+    HeapSort      | time=   0.241 ms | cmp=    217,707 | swap=    112,540 | depth=  1
+
+=== MO RONG KICH THUOC LON (n = 25000, 50000 - bo QS-Fixed tren Sorted/Reversed) ===
+
+--- Dataset (Extended): Ngau nhien (Random) ---
+  [n = 25000, repeats = 3]
+    QS-Fix-Lom    | time=   1.267 ms | cmp=    481,485 | swap=    285,593 | depth=  9
+    QS-Fix-Hoa    | time=   1.500 ms | cmp=    594,258 | swap=     84,988 | depth= 10
+    QS-Rnd-Lom    | time=   1.497 ms | cmp=    444,812 | swap=    198,897 | depth= 10
+    QS-Rnd-Hoa    | time=   1.742 ms | cmp=    532,729 | swap=    105,057 | depth= 11
+    QS-Mot-Lom    | time=   1.294 ms | cmp=    420,801 | swap=    213,404 | depth=  9
+    QS-Mot-Hoa    | time=   1.371 ms | cmp=    569,359 | swap=    102,065 | depth= 10
+    QS-Rnd-3Way   | time=   1.587 ms | cmp=    612,722 | swap=    425,284 | depth=  9
+    QS-Mot-3Way   | time=   1.654 ms | cmp=    577,142 | swap=    367,369 | depth= 10
+    MergeSort     | time=   1.085 ms | cmp=    348,923 | swap=    349,486 | depth= 15
+    HeapSort      | time=   0.882 ms | cmp=    654,810 | swap=    343,697 | depth=  1
+  [n = 50000, repeats = 3]
+    QS-Fix-Lom    | time=   2.830 ms | cmp=    928,746 | swap=    517,082 | depth= 10
+    QS-Fix-Hoa    | time=   3.219 ms | cmp=  1,256,811 | swap=    182,501 | depth= 10
+    QS-Rnd-Lom    | time=   3.132 ms | cmp=    957,101 | swap=    504,139 | depth= 10
+    QS-Rnd-Hoa    | time=   3.848 ms | cmp=  1,129,199 | swap=    220,445 | depth= 10
+    QS-Mot-Lom    | time=   3.033 ms | cmp=    891,137 | swap=    456,513 | depth= 10
+    QS-Mot-Hoa    | time=   3.401 ms | cmp=  1,214,255 | swap=    216,269 | depth= 10
+    QS-Rnd-3Way   | time=   3.491 ms | cmp=  1,395,403 | swap=    932,985 | depth= 10
+    QS-Mot-3Way   | time=   3.222 ms | cmp=  1,251,007 | swap=    784,457 | depth= 10
+    MergeSort     | time=   2.296 ms | cmp=    747,755 | swap=    749,061 | depth= 16
+    HeapSort      | time=   1.977 ms | cmp=  1,409,926 | swap=    737,508 | depth=  1
+
+--- Dataset (Extended): Da sap xep (Sorted) ---
+  [n = 25000, repeats = 3]
+    QS-Rnd-Lom    | time=   0.535 ms | cmp=    415,550 | swap=     24,926 | depth=  9
+    QS-Rnd-Hoa    | time=   0.747 ms | cmp=    553,864 | swap=     36,076 | depth=  9
+    QS-Mot-Lom    | time=   0.231 ms | cmp=    350,014 | swap=     32,766 | depth= 14
+    QS-Mot-Hoa    | time=   0.264 ms | cmp=    461,767 | swap=     33,332 | depth= 14
+    QS-Rnd-3Way   | time=   0.822 ms | cmp=    670,386 | swap=    455,416 | depth=  9
+    QS-Mot-3Way   | time=   1.641 ms | cmp=  5,600,190 | swap=  2,815,136 | depth=  6
+    MergeSort     | time=   0.102 ms | cmp=     24,999 | swap=          0 | depth= 15
+    HeapSort      | time=   0.663 ms | cmp=    677,688 | swap=    361,454 | depth=  1
+  [n = 50000, repeats = 3]
+    QS-Rnd-Lom    | time=   1.176 ms | cmp=    959,796 | swap=     49,878 | depth= 10
+    QS-Rnd-Hoa    | time=   1.564 ms | cmp=  1,135,033 | swap=     72,026 | depth= 10
+    QS-Mot-Lom    | time=   0.498 ms | cmp=    750,015 | swap=     65,534 | depth= 15
+    QS-Mot-Hoa    | time=   0.545 ms | cmp=    973,537 | swap=     66,664 | depth= 15
+    QS-Rnd-3Way   | time=   1.720 ms | cmp=  1,410,691 | swap=    965,464 | depth= 10
+    QS-Mot-3Way   | time=   4.518 ms | cmp= 15,710,906 | swap=  7,889,156 | depth=  6
+    MergeSort     | time=   0.211 ms | cmp=     49,999 | swap=          0 | depth= 16
+    HeapSort      | time=   1.464 ms | cmp=  1,455,438 | swap=    773,304 | depth=  1
+
+--- Dataset (Extended): Sap xep nguoc (Reversed) ---
+  [n = 25000, repeats = 3]
+    QS-Rnd-Lom    | time=   0.689 ms | cmp=    427,238 | swap=    179,752 | depth=  9
+    QS-Rnd-Hoa    | time=   0.829 ms | cmp=    532,587 | swap=     48,408 | depth=  9
+    QS-Mot-Lom    | time=   0.555 ms | cmp=    683,581 | swap=    403,548 | depth= 13
+    QS-Mot-Hoa    | time=   0.278 ms | cmp=    461,783 | swap=     45,830 | depth= 14
+    QS-Rnd-3Way   | time=   0.837 ms | cmp=    632,681 | swap=    435,096 | depth=  9
+    QS-Mot-3Way   | time=   1.283 ms | cmp=  4,044,307 | swap=  2,047,810 | depth=  7
+    MergeSort     | time=   0.706 ms | cmp=    203,755 | swap=    367,232 | depth= 15
+    HeapSort      | time=   0.629 ms | cmp=    633,719 | swap=    326,586 | depth=  1
+  [n = 50000, repeats = 3]
+    QS-Rnd-Lom    | time=   1.305 ms | cmp=    912,078 | swap=    379,100 | depth= 10
+    QS-Rnd-Hoa    | time=   1.473 ms | cmp=  1,115,666 | swap=     96,970 | depth= 10
+    QS-Mot-Lom    | time=   1.193 ms | cmp=  1,491,785 | swap=    881,600 | depth= 14
+    QS-Mot-Hoa    | time=   0.595 ms | cmp=    973,556 | swap=     91,666 | depth= 15
+    QS-Rnd-3Way   | time=   1.774 ms | cmp=  1,350,598 | swap=    911,006 | depth= 10
+    QS-Mot-3Way   | time=   3.235 ms | cmp= 11,299,345 | swap=  5,704,752 | depth=  7
+    MergeSort     | time=   1.509 ms | cmp=    432,511 | swap=    784,464 | depth= 16
+    HeapSort      | time=   1.416 ms | cmp=  1,366,047 | swap=    698,892 | depth=  1
+
+--- Dataset (Extended): Nhieu trung lap (Duplicates) ---
+  [n = 25000, repeats = 3]
+    QS-Fix-Lom    | time=  13.916 ms | cmp= 31,328,197 | swap=     72,479 | depth=  3
+    QS-Fix-Hoa    | time=   0.533 ms | cmp=    423,792 | swap=    156,209 | depth= 13
+    QS-Rnd-Lom    | time=  13.357 ms | cmp= 31,371,040 | swap=     79,990 | depth=  3
+    QS-Rnd-Hoa    | time=   0.756 ms | cmp=    435,871 | swap=    173,051 | depth= 12
+    QS-Mot-Lom    | time=  13.314 ms | cmp= 31,400,516 | swap=     77,423 | depth=  3
+    QS-Mot-Hoa    | time=   0.542 ms | cmp=    503,907 | swap=    170,910 | depth= 12
+    QS-Rnd-3Way   | time=   0.270 ms | cmp=    160,014 | swap=     75,027 | depth=  2
+    QS-Mot-3Way   | time=   0.300 ms | cmp=    122,376 | swap=     52,419 | depth=  2
+    MergeSort     | time=   1.080 ms | cmp=    336,823 | swap=    346,794 | depth= 15
+    HeapSort      | time=   0.739 ms | cmp=    603,945 | swap=    311,437 | depth=  1
+  [n = 50000, repeats = 3]
+    QS-Fix-Lom    | time=  52.527 ms | cmp=125,209,593 | swap=    165,263 | depth=  3
+    QS-Fix-Hoa    | time=   1.044 ms | cmp=    917,928 | swap=    337,263 | depth= 13
+    QS-Rnd-Lom    | time=  50.522 ms | cmp=125,183,829 | swap=    170,063 | depth=  3
+    QS-Rnd-Hoa    | time=   1.457 ms | cmp=    936,561 | swap=    370,040 | depth= 13
+    QS-Mot-Lom    | time=  50.348 ms | cmp=125,293,937 | swap=    130,080 | depth=  3
+    QS-Mot-Hoa    | time=   1.143 ms | cmp=  1,046,692 | swap=    367,738 | depth= 14
+    QS-Rnd-3Way   | time=   0.555 ms | cmp=    365,499 | swap=    165,427 | depth=  2
+    QS-Mot-3Way   | time=   0.525 ms | cmp=    279,649 | swap=    104,884 | depth=  2
+    MergeSort     | time=   1.904 ms | cmp=    721,409 | swap=    743,800 | depth= 16
+    HeapSort      | time=   1.584 ms | cmp=  1,293,560 | swap=    665,615 | depth=  1
+
+[OK] Da luu 232 dong ket qua vao thu muc: C:\Users\Acer\.gemini\antigravity\scratch\de5-quicksort-cpp\results
+[OK] Da sinh 4 bieu do SVG trong: C:\Users\Acer\.gemini\antigravity\scratch\de5-quicksort-cpp\results\charts
+

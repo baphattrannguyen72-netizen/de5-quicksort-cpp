@@ -1,0 +1,233 @@
+dataset,size,algorithm_id,algorithm_name,short_name,repeats,mean_ms,min_ms,max_ms,comparisons,swaps,max_stack_depth
+random,1000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,7,0.0371,0.0320,0.0488,10416,5441,6
+random,1000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,7,0.0284,0.0146,0.0511,15267,2350,6
+random,1000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,7,0.0326,0.0237,0.0594,11030,5375,6
+random,1000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,7,0.0355,0.0245,0.0560,14224,3075,6
+random,1000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,7,0.0346,0.0252,0.0546,10680,5265,6
+random,1000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,7,0.0301,0.0220,0.0497,16355,3035,7
+random,1000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,7,0.0418,0.0364,0.0476,16702,10775,7
+random,1000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,7,0.0358,0.0294,0.0431,14484,8683,7
+random,1000,mergesort,"MergeSort",MergeSort,7,0.0268,0.0238,0.0386,9341,9323,10
+random,1000,heapsort,"HeapSort",HeapSort,7,0.0164,0.0126,0.0215,16862,9104,1
+random,2000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,7,0.0702,0.0637,0.0816,23479,12003,7
+random,2000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,7,0.0965,0.0783,0.1534,33777,5225,7
+random,2000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,7,0.0868,0.0751,0.1279,25089,13338,7
+random,2000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,7,0.1059,0.0962,0.1208,31936,6755,7
+random,2000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,7,0.0736,0.0662,0.0869,24181,12005,7
+random,2000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,7,0.0843,0.0720,0.1099,36495,6506,7
+random,2000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,7,0.1015,0.0922,0.1293,39993,26388,6
+random,2000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,7,0.0873,0.0799,0.0978,33335,19978,7
+random,2000,mergesort,"MergeSort",MergeSort,7,0.0603,0.0543,0.0778,20767,20594,11
+random,2000,heapsort,"HeapSort",HeapSort,7,0.0395,0.0328,0.0478,37727,20184,1
+random,5000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,5,0.2167,0.2112,0.2268,68164,38997,7
+random,5000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,5,0.2631,0.2428,0.2875,95764,14591,8
+random,5000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,5,0.2461,0.2343,0.2827,67083,33168,8
+random,5000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,5,0.3105,0.3008,0.3268,85842,18368,8
+random,5000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,5,0.2225,0.2164,0.2335,67625,33144,8
+random,5000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,5,0.2659,0.2425,0.2918,95642,17983,9
+random,5000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,5,0.2850,0.2605,0.3623,107289,69480,7
+random,5000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,5,0.2530,0.2369,0.2667,93912,58314,8
+random,5000,mergesort,"MergeSort",MergeSort,5,0.1796,0.1712,0.1954,58272,58286,13
+random,5000,heapsort,"HeapSort",HeapSort,5,0.1228,0.1137,0.1335,107591,56996,1
+random,10000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,5,0.4569,0.4435,0.4741,150045,81343,9
+random,10000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,5,0.5179,0.5042,0.5358,210182,31245,9
+random,10000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,5,0.5065,0.4831,0.5560,165143,81236,8
+random,10000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,5,0.6055,0.5873,0.6232,206728,38070,8
+random,10000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,5,0.4576,0.4469,0.4684,147741,74817,9
+random,10000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,5,0.5129,0.4983,0.5402,207667,37861,9
+random,10000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,5,0.5460,0.5396,0.5554,230142,151899,8
+random,10000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,5,0.5360,0.5251,0.5521,210058,131215,8
+random,10000,mergesort,"MergeSort",MergeSort,5,0.3976,0.3798,0.4309,126489,126567,14
+random,10000,heapsort,"HeapSort",HeapSort,5,0.3098,0.2784,0.3529,235611,124359,1
+sorted,1000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,7,0.1819,0.1815,0.1831,499500,1998,1
+sorted,1000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,7,0.1951,0.1909,0.1965,501498,0,1
+sorted,1000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,7,0.0176,0.0147,0.0247,11260,1000,6
+sorted,1000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,7,0.0239,0.0192,0.0348,15231,1422,6
+sorted,1000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,7,0.0080,0.0077,0.0095,9009,1022,9
+sorted,1000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,7,0.0100,0.0097,0.0113,13802,1332,9
+sorted,1000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,7,0.0233,0.0198,0.0309,17568,11258,6
+sorted,1000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,7,0.0195,0.0187,0.0224,46716,23494,5
+sorted,1000,mergesort,"MergeSort",MergeSort,7,0.0035,0.0033,0.0043,999,0,10
+sorted,1000,heapsort,"HeapSort",HeapSort,7,0.0149,0.0143,0.0168,17583,9708,1
+sorted,2000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,7,0.6847,0.6708,0.7048,1999000,3998,1
+sorted,2000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,7,0.7824,0.7162,0.9178,2002998,0,1
+sorted,2000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,7,0.0362,0.0316,0.0462,23444,1924,7
+sorted,2000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,7,0.0488,0.0413,0.0647,33817,2884,7
+sorted,2000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,7,0.0157,0.0153,0.0163,20010,2046,10
+sorted,2000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,7,0.0199,0.0196,0.0210,29606,2664,10
+sorted,2000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,7,0.0526,0.0483,0.0611,36024,23922,7
+sorted,2000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,7,0.0493,0.0479,0.0547,130985,66014,5
+sorted,2000,mergesort,"MergeSort",MergeSort,7,0.0075,0.0066,0.0122,1999,0,11
+sorted,2000,heapsort,"HeapSort",HeapSort,7,0.0338,0.0325,0.0373,39159,21300,1
+sorted,5000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,5,4.3750,4.3090,4.4657,12497500,9998,1
+sorted,5000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,5,4.4899,4.2544,4.8718,12507498,0,1
+sorted,5000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,5,0.0902,0.0835,0.1008,71781,4926,8
+sorted,5000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,5,0.1235,0.1109,0.1406,95599,7216,8
+sorted,5000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,5,0.0550,0.0374,0.1118,57726,5904,11
+sorted,5000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,5,0.0455,0.0446,0.0481,80819,6664,11
+sorted,5000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,5,0.1413,0.1367,0.1451,109869,72426,8
+sorted,5000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,5,0.1604,0.1569,0.1645,511641,257826,6
+sorted,5000,mergesort,"MergeSort",MergeSort,5,0.0224,0.0220,0.0232,4999,0,13
+sorted,5000,heapsort,"HeapSort",HeapSort,5,0.0987,0.0953,0.1025,112126,60932,1
+sorted,10000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,1,16.3616,16.3616,16.3616,49995000,19998,1
+sorted,10000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,1,17.7471,17.7471,17.7471,50014998,0,1
+sorted,10000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,5,0.2241,0.1790,0.3660,172118,9906,8
+sorted,10000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,5,0.2533,0.2349,0.2747,199803,14462,8
+sorted,10000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,5,0.0738,0.0721,0.0758,125439,11808,12
+sorted,10000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,5,0.0974,0.0874,0.1253,171645,13332,12
+sorted,10000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,5,0.2626,0.2518,0.2821,224562,148692,8
+sorted,10000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,5,0.3842,0.3698,0.4196,1433630,721760,6
+sorted,10000,mergesort,"MergeSort",MergeSort,5,0.0524,0.0368,0.0764,9999,0,14
+sorted,10000,heapsort,"HeapSort",HeapSort,5,0.2022,0.1912,0.2098,244460,131956,1
+reversed,1000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,7,0.1921,0.1915,0.1943,499500,1498,1
+reversed,1000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,7,0.1982,0.1922,0.2222,501998,500,1
+reversed,1000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,7,0.0182,0.0142,0.0276,10455,5170,6
+reversed,1000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,7,0.0225,0.0167,0.0378,14648,1926,6
+reversed,1000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,7,0.0189,0.0126,0.0542,15773,9084,8
+reversed,1000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,7,0.0099,0.0096,0.0115,13812,1830,9
+reversed,1000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,7,0.0304,0.0212,0.0422,16325,10920,6
+reversed,1000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,7,0.0169,0.0161,0.0199,35161,18152,6
+reversed,1000,mergesort,"MergeSort",MergeSort,7,0.0198,0.0192,0.0224,5931,9976,10
+reversed,1000,heapsort,"HeapSort",HeapSort,7,0.0136,0.0123,0.0176,15965,8316,1
+reversed,2000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,7,0.7685,0.7531,0.7860,1999000,2998,1
+reversed,2000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,7,0.7591,0.7318,0.7751,2003998,1000,1
+reversed,2000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,7,0.0376,0.0315,0.0497,24927,11880,6
+reversed,2000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,7,0.0527,0.0454,0.0717,31877,3884,7
+reversed,2000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,7,0.0313,0.0275,0.0411,36537,21088,9
+reversed,2000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,7,0.0190,0.0186,0.0204,29621,3666,10
+reversed,2000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,7,0.0476,0.0424,0.0561,35708,24334,7
+reversed,2000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,7,0.0387,0.0365,0.0455,97231,49882,6
+reversed,2000,mergesort,"MergeSort",MergeSort,7,0.0403,0.0393,0.0452,12863,21952,11
+reversed,2000,heapsort,"HeapSort",HeapSort,7,0.0287,0.0266,0.0335,35964,18708,1
+reversed,5000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,5,4.7532,4.3971,5.2862,12497500,7498,1
+reversed,5000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,5,4.7417,4.3966,5.1682,12509998,2500,1
+reversed,5000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,5,0.1138,0.1062,0.1251,69719,29558,8
+reversed,5000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,5,0.1783,0.1481,0.2053,90771,9670,8
+reversed,5000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,5,0.0913,0.0874,0.0965,107325,62892,11
+reversed,5000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,5,0.0513,0.0500,0.0551,80837,9166,11
+reversed,5000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,5,0.1551,0.1433,0.1871,101029,70342,8
+reversed,5000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,5,0.1374,0.1350,0.1416,374743,191418,6
+reversed,5000,mergesort,"MergeSort",MergeSort,5,0.1263,0.1225,0.1396,34803,61808,13
+reversed,5000,heapsort,"HeapSort",HeapSort,5,0.0990,0.0929,0.1056,103227,53436,1
+reversed,10000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,1,20.2138,20.2138,20.2138,49995000,14998,1
+reversed,10000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,1,19.0408,19.0408,19.0408,50019998,5000,1
+reversed,10000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,5,0.2670,0.2188,0.4037,159739,63424,7
+reversed,10000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,5,0.2853,0.2769,0.3019,195367,19450,8
+reversed,10000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,5,0.1722,0.1696,0.1739,239905,140544,11
+reversed,10000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,5,0.0951,0.0941,0.0976,171658,18330,12
+reversed,10000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,5,0.3067,0.2959,0.3196,230244,160032,8
+reversed,10000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,5,0.3409,0.3350,0.3509,1042838,530422,7
+reversed,10000,mergesort,"MergeSort",MergeSort,5,0.2609,0.2586,0.2663,74607,133616,14
+reversed,10000,heapsort,"HeapSort",HeapSort,5,0.2288,0.2210,0.2403,226682,116696,1
+duplicates,1000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,7,0.0402,0.0368,0.0471,54266,3115,3
+duplicates,1000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,7,0.0133,0.0094,0.0255,12508,3952,8
+duplicates,1000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,7,0.0453,0.0426,0.0524,53270,2851,4
+duplicates,1000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,7,0.0211,0.0153,0.0362,12195,4629,8
+duplicates,1000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,7,0.0397,0.0369,0.0467,56465,2577,4
+duplicates,1000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,7,0.0141,0.0101,0.0283,15162,4549,8
+duplicates,1000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,7,0.0080,0.0056,0.0158,4716,1975,3
+duplicates,1000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,7,0.0067,0.0044,0.0140,4945,1875,3
+duplicates,1000,mergesort,"MergeSort",MergeSort,7,0.0268,0.0242,0.0358,9133,9208,10
+duplicates,1000,heapsort,"HeapSort",HeapSort,7,0.0161,0.0128,0.0217,15885,8322,1
+duplicates,2000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,7,0.1322,0.1230,0.1384,205651,6077,4
+duplicates,2000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,7,0.0274,0.0191,0.0487,26780,8997,10
+duplicates,2000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,7,0.1370,0.1299,0.1458,208011,5891,3
+duplicates,2000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,7,0.0458,0.0339,0.0665,27995,10182,9
+duplicates,2000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,7,0.1299,0.1280,0.1342,211849,6113,3
+duplicates,2000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,7,0.0277,0.0203,0.0488,32268,10119,9
+duplicates,2000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,7,0.0200,0.0172,0.0251,16041,7230,2
+duplicates,2000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,7,0.0159,0.0114,0.0276,9248,3797,3
+duplicates,2000,mergesort,"MergeSort",MergeSort,7,0.0595,0.0545,0.0720,20068,20390,11
+duplicates,2000,heapsort,"HeapSort",HeapSort,7,0.0344,0.0299,0.0443,35444,18501,1
+duplicates,5000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,5,0.6592,0.6496,0.6660,1268914,14085,3
+duplicates,5000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,5,0.0849,0.0702,0.1051,79350,25180,10
+duplicates,5000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,5,0.6673,0.6396,0.7046,1263805,12519,3
+duplicates,5000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,5,0.1437,0.1318,0.1599,73602,28826,10
+duplicates,5000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,5,0.6655,0.6414,0.6781,1283386,14574,3
+duplicates,5000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,5,0.1066,0.0873,0.1229,87012,28551,11
+duplicates,5000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,5,0.0495,0.0425,0.0613,27405,10484,2
+duplicates,5000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,5,0.0559,0.0468,0.0670,24811,9917,3
+duplicates,5000,mergesort,"MergeSort",MergeSort,5,0.1757,0.1673,0.1887,56603,57655,13
+duplicates,5000,heapsort,"HeapSort",HeapSort,5,0.1144,0.1066,0.1229,100038,51894,1
+duplicates,10000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,5,2.3226,2.2431,2.4236,5034335,25037,3
+duplicates,10000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,5,0.2317,0.1954,0.2826,161497,55817,11
+duplicates,10000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,5,2.3403,2.2122,2.5536,5041622,25054,3
+duplicates,10000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,5,0.3246,0.3007,0.3491,161898,62517,11
+duplicates,10000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,5,2.3364,2.2012,2.5328,5065640,28140,3
+duplicates,10000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,5,0.2021,0.1940,0.2143,192000,61572,11
+duplicates,10000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,5,0.1133,0.1070,0.1207,63710,24887,3
+duplicates,10000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,5,0.0955,0.0929,0.1008,67509,25761,2
+duplicates,10000,mergesort,"MergeSort",MergeSort,5,0.3692,0.3575,0.3838,122448,125441,14
+duplicates,10000,heapsort,"HeapSort",HeapSort,5,0.2409,0.2248,0.2588,217707,112540,1
+random,25000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,3,1.2666,1.2144,1.3308,481485,285593,9
+random,25000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,3,1.4996,1.4681,1.5340,594258,84988,10
+random,25000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,3,1.4972,1.4725,1.5244,444812,198897,10
+random,25000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,3,1.7422,1.6986,1.7997,532729,105057,11
+random,25000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,3,1.2939,1.2751,1.3229,420801,213404,9
+random,25000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,3,1.3707,1.3451,1.4150,569359,102065,10
+random,25000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,3,1.5872,1.5671,1.6180,612722,425284,9
+random,25000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,3,1.6543,1.5372,1.8401,577142,367369,10
+random,25000,mergesort,"MergeSort",MergeSort,3,1.0852,1.0791,1.0961,348923,349486,15
+random,25000,heapsort,"HeapSort",HeapSort,3,0.8822,0.8665,0.8987,654810,343697,1
+random,50000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,3,2.8297,2.7357,2.8939,928746,517082,10
+random,50000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,3,3.2186,3.1683,3.2936,1256811,182501,10
+random,50000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,3,3.1322,3.1192,3.1415,957101,504139,10
+random,50000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,3,3.8483,3.7883,3.9089,1129199,220445,10
+random,50000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,3,3.0330,2.9504,3.1751,891137,456513,10
+random,50000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,3,3.4014,3.2304,3.6551,1214255,216269,10
+random,50000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,3,3.4907,3.3804,3.5954,1395403,932985,10
+random,50000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,3,3.2217,3.0660,3.3825,1251007,784457,10
+random,50000,mergesort,"MergeSort",MergeSort,3,2.2959,2.2022,2.3749,747755,749061,16
+random,50000,heapsort,"HeapSort",HeapSort,3,1.9774,1.9594,1.9952,1409926,737508,1
+sorted,25000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,3,0.5349,0.5248,0.5515,415550,24926,9
+sorted,25000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,3,0.7473,0.7261,0.7817,553864,36076,9
+sorted,25000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,3,0.2308,0.2286,0.2328,350014,32766,14
+sorted,25000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,3,0.2641,0.2563,0.2712,461767,33332,14
+sorted,25000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,3,0.8218,0.7965,0.8525,670386,455416,9
+sorted,25000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,3,1.6405,1.5261,1.7473,5600190,2815136,6
+sorted,25000,mergesort,"MergeSort",MergeSort,3,0.1022,0.0973,0.1120,24999,0,15
+sorted,25000,heapsort,"HeapSort",HeapSort,3,0.6634,0.6416,0.7020,677688,361454,1
+sorted,50000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,3,1.1756,1.1229,1.2148,959796,49878,10
+sorted,50000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,3,1.5636,1.5111,1.5943,1135033,72026,10
+sorted,50000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,3,0.4975,0.4826,0.5272,750015,65534,15
+sorted,50000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,3,0.5452,0.5350,0.5539,973537,66664,15
+sorted,50000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,3,1.7195,1.6879,1.7374,1410691,965464,10
+sorted,50000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,3,4.5178,4.5042,4.5298,15710906,7889156,6
+sorted,50000,mergesort,"MergeSort",MergeSort,3,0.2105,0.1994,0.2224,49999,0,16
+sorted,50000,heapsort,"HeapSort",HeapSort,3,1.4636,1.4472,1.4840,1455438,773304,1
+reversed,25000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,3,0.6894,0.6519,0.7404,427238,179752,9
+reversed,25000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,3,0.8292,0.8076,0.8552,532587,48408,9
+reversed,25000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,3,0.5552,0.5484,0.5639,683581,403548,13
+reversed,25000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,3,0.2778,0.2760,0.2807,461783,45830,14
+reversed,25000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,3,0.8369,0.8299,0.8473,632681,435096,9
+reversed,25000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,3,1.2829,1.2175,1.3772,4044307,2047810,7
+reversed,25000,mergesort,"MergeSort",MergeSort,3,0.7058,0.6987,0.7157,203755,367232,15
+reversed,25000,heapsort,"HeapSort",HeapSort,3,0.6290,0.6165,0.6354,633719,326586,1
+reversed,50000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,3,1.3049,1.2764,1.3359,912078,379100,10
+reversed,50000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,3,1.4731,1.4403,1.5355,1115666,96970,10
+reversed,50000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,3,1.1926,1.1423,1.2466,1491785,881600,14
+reversed,50000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,3,0.5955,0.5799,0.6170,973556,91666,15
+reversed,50000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,3,1.7744,1.7072,1.8607,1350598,911006,10
+reversed,50000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,3,3.2353,3.2091,3.2563,11299345,5704752,7
+reversed,50000,mergesort,"MergeSort",MergeSort,3,1.5086,1.4782,1.5313,432511,784464,16
+reversed,50000,heapsort,"HeapSort",HeapSort,3,1.4158,1.3829,1.4766,1366047,698892,1
+duplicates,25000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,3,13.9155,13.6055,14.2471,31328197,72479,3
+duplicates,25000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,3,0.5330,0.5271,0.5385,423792,156209,13
+duplicates,25000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,3,13.3569,13.2058,13.5576,31371040,79990,3
+duplicates,25000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,3,0.7563,0.7197,0.8041,435871,173051,12
+duplicates,25000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,3,13.3140,12.9049,13.6417,31400516,77423,3
+duplicates,25000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,3,0.5422,0.5338,0.5540,503907,170910,12
+duplicates,25000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,3,0.2704,0.2696,0.2721,160014,75027,2
+duplicates,25000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,3,0.3001,0.2878,0.3219,122376,52419,2
+duplicates,25000,mergesort,"MergeSort",MergeSort,3,1.0802,0.9653,1.2090,336823,346794,15
+duplicates,25000,heapsort,"HeapSort",HeapSort,3,0.7388,0.7042,0.7923,603945,311437,1
+duplicates,50000,qs_fixed_lomuto,"QuickSort (Fixed + Lomuto)",QS-Fix-Lom,3,52.5275,52.0783,53.0735,125209593,165263,3
+duplicates,50000,qs_fixed_hoare,"QuickSort (Fixed + Hoare)",QS-Fix-Hoa,3,1.0441,0.9529,1.1127,917928,337263,13
+duplicates,50000,qs_rand_lomuto,"QuickSort (Random + Lomuto)",QS-Rnd-Lom,3,50.5220,50.2060,50.7298,125183829,170063,3
+duplicates,50000,qs_rand_hoare,"QuickSort (Random + Hoare)",QS-Rnd-Hoa,3,1.4567,1.3479,1.5614,936561,370040,13
+duplicates,50000,qs_mot_lomuto,"QuickSort (Median3 + Lomuto)",QS-Mot-Lom,3,50.3479,49.9398,50.6322,125293937,130080,3
+duplicates,50000,qs_mot_hoare,"QuickSort (Median3 + Hoare)",QS-Mot-Hoa,3,1.1431,1.0802,1.2558,1046692,367738,14
+duplicates,50000,qs_3way_rand,"QuickSort (Random + 3-Way)",QS-Rnd-3Way,3,0.5555,0.5526,0.5603,365499,165427,2
+duplicates,50000,qs_3way_mot,"QuickSort (Median3 + 3-Way)",QS-Mot-3Way,3,0.5247,0.5154,0.5361,279649,104884,2
+duplicates,50000,mergesort,"MergeSort",MergeSort,3,1.9038,1.8815,1.9365,721409,743800,16
+duplicates,50000,heapsort,"HeapSort",HeapSort,3,1.5841,1.5734,1.6029,1293560,665615,1

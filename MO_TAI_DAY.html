@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MỞ TẠI ĐÂY — Trung tâm tài liệu Đề 5 (C++17)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 36px 20px 60px;
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 34px; }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      font-size: 13px; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 12px;
+    }
+    h1 { font-size: 36px; margin: 0 0 10px; line-height: 1.2; }
+    header p { font-size: 16.5px; color: #dbeafe; margin: 0 auto; max-width: 680px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px; margin-bottom: 28px;
+    }
+    a.tile {
+      display: flex; flex-direction: column; justify-content: space-between;
+      text-decoration: none; color: #0f172a; background: #ffffff;
+      border-radius: 14px; padding: 22px 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    a.tile:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.32); }
+    .icon { font-size: 32px; margin-bottom: 10px; }
+    .tile h2 { margin: 0 0 6px; font-size: 19px; color: #0f172a; }
+    .tile p { margin: 0 0 14px; font-size: 14px; color: #475569; line-height: 1.5; }
+    .cta { font-size: 13px; font-weight: 700; color: #2563eb; }
+    .tile.highlight { border: 2.5px solid #38bdf8; }
+    .sub-panel {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px; padding: 20px 24px;
+    }
+    .sub-panel h3 { margin: 0 0 12px; font-size: 16px; color: #e0f2fe; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .links a {
+      background: rgba(255,255,255,0.15); color: #ffffff; text-decoration: none;
+      padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600;
+    }
+    .links a:hover { background: #38bdf8; color: #0f172a; }
+    footer { text-align: center; margin-top: 26px; font-size: 13px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="pill">Đề 5 &bull; C++17 &bull; Sẵn sàng gửi nhóm &amp; nộp bài</div>
+      <h1>Giải thuật đệ quy &amp; Phân tích QuickSort</h1>
+      <p>Tất cả tài liệu đã được trình bày đẹp, mở trực tiếp bằng trình duyệt không cần cài thêm phần mềm — bấm <strong>In / Xuất PDF</strong> ở góc trên mỗi trang để gửi nhóm hoặc nộp bài.</p>
+    </header>
+
+    <section class="grid">
+      <a class="tile highlight" href="docs/bao_cao.html">
+        <div>
+          <div class="icon">📄</div>
+          <h2>Báo cáo đầy đủ (khổ A4)</h2>
+          <p>Đủ lý thuyết đệ quy, 3 phương pháp truy hồi, chứng minh O(n log n), bảng số liệu C++17 thật, 4 biểu đồ SVG &amp; 4 bài LeetCode.</p>
+        </div>
+        <span class="cta">Mở &amp; Xuất PDF →</span>
+      </a>
+
+      <a class="tile highlight" href="docs/slides.html">
+        <div>
+          <div class="icon">🖥️</div>
+          <h2>Slide thuyết trình (15 trang)</h2>
+          <p>Tỉ lệ 16:9, bấm phím ←/→ chuyển trang, F toàn màn hình khi quay video, hoặc Ctrl+P xuất file PDF slide.</p>
+        </div>
+        <span class="cta">Mở trình chiếu →</span>
+      </a>
+
+      <a class="tile" href="docs/HUONG_DAN_CHIA_VIEC.html">
+        <div>
+          <div class="icon">👥</div>
+          <h2>Hướng dẫn chia việc 3 người</h2>
+          <p>Checklist từng bước tick được cho TV1, TV2, TV3 — gửi thẳng file này (hoặc PDF) vào nhóm Zalo là ai cũng hiểu phải làm gì.</p>
+        </div>
+        <span class="cta">Xem từng bước →</span>
+      </a>
+
+      <a class="tile" href="docs/kich_ban_video.html">
+        <div>
+          <div class="icon">🎬</div>
+          <h2>Kịch bản quay Video (6–7 phút)</h2>
+          <p>Chia sẵn từng mốc giây, cảnh quay và nút 1-click copy lời thoại để tự đọc hoặc dán vào AI Voice (CapCut / Vbee).</p>
+        </div>
+        <span class="cta">Mở kịch bản →</span>
+      </a>
+
+      <a class="tile" href="results/charts/runtime_all_n10k.svg">
+        <div>
+          <div class="icon">📊</div>
+          <h2>4 Biểu đồ SVG độ nét cao</h2>
+          <p>Mở xem nhanh biểu đồ tổng quan 10 thuật toán (tới n=10.000), có liên kết cả 3 biểu đồ còn lại ngay bên dưới.</p>
+        </div>
+        <span class="cta">Mở biểu đồ chính →</span>
+      </a>
+
+      <a class="tile" href="submission/STTNhom_Mssv01_Mssv02_Mssv03.txt">
+        <div>
+          <div class="icon">📝</div>
+          <h2>Mẫu file nộp link (.txt)</h2>
+          <p>Điền STT nhóm, 3 MSSV, 4 đường dẫn + mã commit rồi đổi tên file đúng định dạng để nộp trước hạn chót.</p>
+        </div>
+        <span class="cta">Mở file mẫu →</span>
+      </a>
+    </section>
+
+    <div class="sub-panel">
+      <h3>Truy cập nhanh các tệp kết quả &amp; dữ liệu gốc</h3>
+      <div class="links">
+        <a href="results/charts/runtime_all_n10k.svg">Biểu đồ: Runtime 10k</a>
+        <a href="results/charts/runtime_nlogn_n50k.svg">Biểu đồ: O(n log n) 50k</a>
+        <a href="results/charts/comparisons_n10k.svg">Biểu đồ: Số phép so sánh</a>
+        <a href="results/charts/bar_n50k_comparison.svg">Biểu đồ: Cột n=50k</a>
+        <a href="results/benchmark_results.csv">Dữ liệu CSV</a>
+        <a href="results/summary_tables.md">Bảng số liệu (.md)</a>
+        <a href="results/run_log.txt">Log chạy thật</a>
+        <a href="README.md">README.md</a>
+      </div>
+    </div>
+
+    <footer>
+      Mẹo: Để xuất toàn bộ thành file PDF gửi đi, mở từng trang HTML rồi bấm nút <strong>In / Xuất PDF</strong> (nhớ bật <em>Background graphics</em>).
+    </footer>
+  </div>
+</body>
+</html>

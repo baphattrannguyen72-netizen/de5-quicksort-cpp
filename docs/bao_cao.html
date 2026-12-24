@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo cáo Đề 5 — Giải thuật đệ quy và phân tích QuickSort (C++17)</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --border: #cbd5e1;
+      --bg: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 64px;
+      font-family: "Segoe UI", "Times New Roman", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 14.5px;
+    }
+    .toolbar {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      padding: 8px 12px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    }
+    .toolbar button, .toolbar a {
+      border: 0;
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      background: #2563eb;
+      color: #fff;
+    }
+    .toolbar a { background: #334155; }
+    .toolbar button:hover { background: #1d4ed8; }
+    .toolbar a:hover { background: #475569; }
+    .paper {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 52px 58px;
+      border-radius: 10px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
+    }
+    .cover-box {
+      border: 2px solid #1e3a8a;
+      border-radius: 10px;
+      padding: 34px 36px;
+      text-align: center;
+      margin-bottom: 34px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+    }
+    .cover-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #1e40af;
+      margin-bottom: 10px;
+    }
+    .cover-box h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      color: #0f172a;
+      margin: 6px 0 10px;
+    }
+    .cover-sub {
+      font-size: 15px;
+      color: #334155;
+      max-width: 680px;
+      margin: 0 auto 22px;
+    }
+    .meta-table {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    .meta-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 12px;
+    }
+    .meta-table td:first-child {
+      width: 38%;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+    .toc {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 22px;
+      margin-bottom: 30px;
+    }
+    .toc h3 { margin: 0 0 8px; font-size: 15px; color: #1e3a8a; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 13.5px; }
+    .toc a { color: #1e293b; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    h2 {
+      font-size: 20px;
+      color: #1e3a8a;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 6px;
+      margin: 34px 0 14px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 16px;
+      color: #0f172a;
+      margin: 20px 0 8px;
+      page-break-after: avoid;
+    }
+    h4 { font-size: 14.5px; color: #1e40af; margin: 14px 0 6px; }
+    p { margin: 8px 0; text-align: justify; }
+    ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    .box {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    .box.green { border-color: var(--green); background: var(--green-soft); }
+    .box.red { border-color: var(--red); background: var(--red-soft); }
+    .box.amber { border-color: var(--amber); background: var(--amber-soft); }
+    .eq {
+      display: block;
+      text-align: center;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 15.5px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 9px 14px;
+      margin: 10px auto;
+      color: #0f172a;
+      page-break-inside: avoid;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.05;
+      font-size: 0.9em;
+    }
+    .frac .num { border-bottom: 1px solid currentColor; padding: 0 4px 1px; }
+    .frac .den { padding: 1px 4px 0; }
+    code {
+      font-family: "Consolas", "Cascadia Code", monospace;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 12.6px;
+      page-break-inside: avoid;
+    }
+    table.data th, table.data td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: right;
+    }
+    table.data th:first-child, table.data td:first-child,
+    table.data.left td, table.data.left th { text-align: left; }
+    table.data.center td, table.data.center th { text-align: center; }
+    table.data.center td:first-child, table.data.center th:first-child { text-align: left; }
+    table.data th { background: #1e293b; color: #fff; font-weight: 600; }
+    table.data tr:nth-child(even) td { background: #f8fafc; }
+    .bad { color: #b91c1c; font-weight: 700; }
+    .good { color: #047857; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    figure {
+      margin: 16px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-style: italic; }
+    .page-break { page-break-before: always; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 12.2px; }
+      .toolbar { display: none; }
+      .paper { box-shadow: none; padding: 14mm 14mm; max-width: none; border-radius: 0; }
+      h2 { margin-top: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="../MO_TAI_DAY.html">← Trang chủ</a>
+    <a href="slides.html">Slide</a>
+    <button onclick="window.print()">In / Xuất PDF</button>
+  </div>
+
+  <main class="paper">
+    <!-- BÌA -->
+    <section class="cover-box">
+      <div class="cover-kicker">Báo cáo bài tập lớn &bull; Thiết kế &amp; Phân tích Giải thuật</div>
+      <h1>ĐỀ 5: GIẢI THUẬT ĐỆ QUY VÀ PHÂN TÍCH QUICKSORT</h1>
+      <p class="cover-sub">Hệ thức truy hồi, chứng minh độ phức tạp trung bình O(n log n), hiện thực C++17 đối chứng 8 biến thể QuickSort với MergeSort &amp; HeapSort trên 4 loại dữ liệu, cùng 4 bài luyện tập LeetCode.</p>
+      <table class="meta-table">
+        <tr><td>Số thứ tự nhóm</td><td>&lt;STTNhom&gt;</td></tr>
+        <tr><td>Thành viên 1</td><td>&lt;Trần Nguyễn Bá Phát&gt; — &lt;25510120131&gt;</td></tr>
+        <tr><td>Thành viên 2</td><td>&lt;Đinh Quang Hiếu &gt; — &lt;2551012005&gt;</td></tr>
+        <tr><td>Thành viên 3</td><td>&lt;Đặng Xuân Hoàng&gt; — &lt;2551012006&gt;</td></tr>
+        <tr><td>Ngôn ngữ thực nghiệm</td><td>C++17 chuẩn (MSVC 1952, <code>/O2</code>, zero external libs)</td></tr>
+        <tr><td>Mã commit nộp bài</td><td><code>56842d42b4d2737df05b92bad286314de5391e58</code> <span class="muted">(cập nhật nếu push lại)</span></td></tr>
+      </table>
+    </section>
+
+    <nav class="toc">
+      <h3>Mục lục</h3>
+      <ol>
+        <li><a href="#c1">Chương 1. Giới thiệu bài toán &amp; phương pháp</a></li>
+        <li><a href="#c2">Chương 2. Đệ quy &amp; 3 phương pháp giải truy hồi</a></li>
+        <li><a href="#c3">Chương 3. Phân tích QuickSort &amp; CM O(n log n)</a></li>
+        <li><a href="#c4">Chương 4. Các biến thể &amp; thuật toán đối chứng</a></li>
+        <li><a href="#c5">Chương 5. Thiết kế &amp; kết quả thực nghiệm C++17</a></li>
+        <li><a href="#c6">Chương 6. Phần mở rộng: 4 bài LeetCode</a></li>
+        <li><a href="#c7">Chương 7. Kết luận &amp; tái lập kết quả</a></li>
+      </ol>
+    </nav>
+
+    <!-- CHƯƠNG 1 -->
+    <h2 id="c1">Chương 1. Giới thiệu bài toán và phương pháp</h2>
+    <h3>1.1. Mục tiêu đề tài</h3>
+    <ol>
+      <li><strong>Kỹ thuật thiết kế đệ quy và giải hệ thức truy hồi:</strong> trình bày nguyên lý và 3 phương pháp kinh điển (<em>phương pháp thế, cây đệ quy, định lý Master</em>), mỗi phương pháp có tối thiểu 2 ví dụ giải chi tiết.</li>
+      <li><strong>Phân tích QuickSort:</strong> trường hợp tốt nhất, xấu nhất, trung bình — <strong>chứng minh đầy đủ O(n log n) trung bình</strong>.</li>
+      <li><strong>Hiện thực &amp; thực nghiệm tái lập (C++17):</strong> so sánh <strong>8 biến thể QuickSort</strong> (chốt cố định, ngẫu nhiên, median-of-three × phân hoạch Lomuto, Hoare, 3 nhánh) với <strong>MergeSort</strong> và <strong>HeapSort</strong> trên <strong>4 loại dữ liệu</strong>: ngẫu nhiên, đã sắp xếp, sắp xếp ngược, nhiều phần tử trùng lặp.</li>
+      <li><strong>Mở rộng:</strong> hiện thực và kiểm thử 4 bài LeetCode: <strong>912, 215, 75, 50</strong>.</li>
+    </ol>
+    <h3>1.2. Phương pháp thực nghiệm</h3>
+    <p>Toàn bộ chương trình viết bằng <strong>C++17 chuẩn</strong>, không sử dụng thư viện ngoài, cố định hạt giống sinh dữ liệu <code>kBaseSeed = 42</code> để đảm bảo tái lập. Thời gian chạy được đo bằng <code>std::chrono::steady_clock</code> trên bản <code>run_fast</code> (sau bước warmup, biên dịch <code>/O2</code>); số phép so sánh, hoán đổi/ghi và độ sâu ngăn xếp được thu thập ở lượt chạy xác định riêng (<code>run_instrumented</code>) để không làm sai lệch thời gian đo.</p>
+
+    <!-- CHƯƠNG 2 -->
+    <h2 id="c2">Chương 2. Kỹ thuật thiết kế đệ quy và giải hệ thức truy hồi</h2>
+    <h3>2.1. Kỹ thuật thiết kế giải thuật đệ quy</h3>
+    <p>Một giải thuật đệ quy gồm 3 thành phần bắt buộc: <strong>(1) Trường hợp cơ sở (Base case)</strong> để dừng đệ quy; <strong>(2) Bước đệ quy (Recursive step)</strong> giảm bài toán kích thước <em>n</em> về các bài toán con nhỏ hơn cùng dạng; <strong>(3) Bước kết hợp (Combine)</strong> ghép nghiệm bài toán con (QuickSort thực hiện <em>in-place</em> nên kết hợp O(1); MergeSort cần trộn O(n)).</p>
+    <ul>
+      <li><strong>Chia để trị (Divide &amp; Conquer):</strong> chia thành nhiều bài toán con độc lập (QuickSort, MergeSort, <code>Pow(x, n)</code>).</li>
+      <li><strong>Giảm để trị (Decrease &amp; Conquer):</strong> mỗi bước chỉ giải 1 bài toán con (QuickSelect — LC 215, tìm kiếm nhị phân).</li>
+      <li><strong>Khử đệ quy đuôi (Tail Recursion Elimination):</strong> chuyển lời gọi đệ quy cuối thành vòng lặp <code>while</code>, luôn đệ quy nhánh nhỏ hơn trước để giữ bộ nhớ stack vật lý ở <strong>O(log n)</strong>.</li>
+    </ul>
+
+    <h3>2.2. Phương pháp thế (Substitution Method)</h3>
+    <p><strong>Nguyên lý:</strong> (1) Đoán dạng nghiệm; (2) Dùng quy nạp toán học tìm hằng số <em>c &gt; 0</em> và ngưỡng <em>n₀</em> chứng minh phỏng đoán đúng.</p>
+
+    <div class="box">
+      <strong>Ví dụ 2.2.1:</strong> Chứng minh <code>T(n) = 2T(⌊n/2⌋) + n</code> có nghiệm <strong>T(n) = O(n log n)</strong>.<br/>
+      Phỏng đoán <code>T(n) ≤ c·n·log₂n</code>. Giả sử đúng cho mọi <code>k &lt; n</code>:
+      <span class="eq">T(n) ≤ 2c⌊n/2⌋ log₂⌊n/2⌋ + n ≤ c·n·log₂(n/2) + n = c·n·log₂n − (c − 1)n</span>
+      Với <code>c ≥ 1</code>, <code>(c − 1)n ≥ 0</code> suy ra <code>T(n) ≤ c·n·log₂n</code>. Dịch cơ sở sang <code>n₀ = 2</code> (do <code>log₂1 = 0</code>), chọn <code>c ≥ T(1) + 1</code> kiểm tra trực tiếp cho <code>n = 2, 3</code> đều đúng ⇒ <strong>O(n log n)</strong>. ∎
+    </div>
+
+    <div class="box">
+      <strong>Ví dụ 2.2.2:</strong> Chứng minh <code>T(n) = T(n − 1) + n</code> có nghiệm <strong>T(n) = Θ(n²)</strong>.<br/>
+      • <em>Cận trên:</em> Đoán <code>T(n) ≤ c·n²</code> (với <code>T(1) = d</code>):
+      <span class="eq">T(n) ≤ c(n − 1)² + n = c·n² − ((2c − 1)n − c) ≤ c·n² &nbsp;&nbsp;(chọn c ≥ max(1, d))</span>
+      • <em>Cận dưới:</em> Đoán <code>T(n) ≥ c′·n²</code>: <code>T(n) ≥ c′n² + (1 − 2c′)n + c′ ≥ c′n²</code> với <code>c′ = min(1/2, d)</code>.<br/>
+      Kết luận: <strong>T(n) = Θ(n²)</strong>. ∎
+    </div>
+
+    <div class="box">
+      <strong>Ví dụ 2.2.3 (Kỹ thuật trừ bậc thấp):</strong> <code>T(n) = T(⌊n/2⌋) + T(⌈n/2⌉) + 1</code>.<br/>
+      Đoán trực tiếp <code>T(n) ≤ c·n</code> bị dư <code>+1</code>. Đoán chặt hơn <code>T(n) ≤ c·n − b</code> (với <code>b ≥ 1</code>):
+      <span class="eq">T(n) ≤ (c⌊n/2⌋ − b) + (c⌈n/2⌉ − b) + 1 = c·n − b − (b − 1) ≤ c·n − b</span>
+      Chọn <code>b = 1</code> và <code>c</code> đủ lớn ⇒ <strong>T(n) = O(n)</strong>. ∎
+    </div>
+
+    <h3>2.3. Phương pháp cây đệ quy (Recursion Tree Method)</h3>
+    <div class="box green">
+      <strong>Ví dụ 2.3.1:</strong> Giải <code>T(n) = 2T(n/2) + n</code> (QuickSort tốt nhất &amp; MergeSort).<br/>
+      • Mức <em>i</em> gồm <code>2ⁱ</code> bài toán kích thước <code>n/2ⁱ</code> ⇒ chi phí mức <em>i</em> đúng bằng <code>2ⁱ·(n/2ⁱ) = n</code>.<br/>
+      • Độ sâu cây <code>h = log₂n</code>; số lá là <code>n</code> (chi phí lá <code>Θ(n)</code>).
+      <span class="eq">T(n) = ∑<sub>i=0..log₂n−1</sub> n + Θ(n) = n·log₂n + Θ(n) = Θ(n log n) &nbsp;∎</span>
+    </div>
+
+    <div class="box green">
+      <strong>Ví dụ 2.3.2:</strong> Giải <code>T(n) = T(n/3) + T(2n/3) + c·n</code> (phân hoạch lệch tỉ lệ cố định 1:2).<br/>
+      • Nhánh ngắn nhất sâu <code>log₃n</code>; nhánh dài nhất sâu <code>log<sub>3/2</sub>n</code>.<br/>
+      • Mỗi mức đầy đủ <code>i &lt; log₃n</code> có tổng chi phí <code>c·n·(1/3 + 2/3)ⁱ = c·n</code>; các mức sau có chi phí <code>≤ c·n</code>.
+      <span class="eq">c·n·log₃n ≤ T(n) ≤ c·n·(log<sub>3/2</sub>n + 1) ⇒ T(n) = Θ(n log n) &nbsp;∎</span>
+      Dù phân hoạch lệch tỉ lệ cố định (như 1:9 hay 1:99), QuickSort vẫn đạt <strong>Θ(n log n)</strong>!
+    </div>
+
+    <h3>2.4. Định lý Master (Master Theorem)</h3>
+    <p>Xét <code>T(n) = a·T(n/b) + f(n)</code> với <code>a ≥ 1, b &gt; 1</code>, đặt <code>c<sub>crit</sub> = log<sub>b</sub>a</code>:</p>
+    <table class="data left">
+      <thead><tr><th>Trường hợp</th><th>Điều kiện trên f(n)</th><th>Nghiệm T(n)</th><th>Ví dụ minh họa</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Trường hợp 1</strong></td><td><code>f(n) = O(n<sup>c<sub>crit</sub> − ε</sup>)</code>, ε &gt; 0</td><td><code>Θ(n<sup>log<sub>b</sub>a</sup>)</code></td><td><strong>VD 2.4.1:</strong> <code>4T(n/2) + n</code> → <code>n²</code> vs <code>n</code> ⇒ <strong>Θ(n²)</strong></td></tr>
+        <tr><td><strong>Trường hợp 2</strong></td><td><code>f(n) = Θ(n<sup>c<sub>crit</sub></sup> log<sup>k</sup>n)</code>, k ≥ 0</td><td><code>Θ(n<sup>log<sub>b</sub>a</sup> log<sup>k+1</sup>n)</code></td><td><strong>VD 2.4.2:</strong> <code>2T(n/2) + n</code> ⇒ <strong>Θ(n log n)</strong><br/><strong>VD 2.4.3a:</strong> <code>T(n/2) + 1</code> (LC 50) ⇒ <strong>Θ(log n)</strong></td></tr>
+        <tr><td><strong>Trường hợp 3</strong></td><td><code>f(n) = Ω(n<sup>c<sub>crit</sub> + ε</sup>)</code> &amp; <code>a·f(n/b) ≤ δ·f(n)</code></td><td><code>Θ(f(n))</code></td><td><strong>VD 2.4.3b:</strong> <code>2T(n/2) + n²</code> (δ = 1/2) ⇒ <strong>Θ(n²)</strong></td></tr>
+      </tbody>
+    </table>
+
+    <!-- CHƯƠNG 3 -->
+    <h2 id="c3" class="page-break">Chương 3. Phân tích giải thuật QuickSort</h2>
+    <h3>3.1. Trường hợp tốt nhất (Best Case) — Θ(n log n)</h3>
+    <p>Mỗi lần phân hoạch đều chia đôi cân bằng hai nhánh <code>⌊n/2⌋</code> và <code>⌈n/2⌉ − 1</code>: <code>T(n) = 2T(n/2) + Θ(n)</code>. Theo Định lý Master (Trường hợp 2) ⇒ <strong>Θ(n log n)</strong>.</p>
+
+    <h3>3.2. Trường hợp xấu nhất (Worst Case) — Θ(n²)</h3>
+    <p>Xảy ra khi chốt luôn là phần tử nhỏ nhất hoặc lớn nhất (ví dụ chốt cố định <code>a[lo]</code> trên mảng <code>Sorted</code>/<code>Reversed</code>). Ta có <code>T(n) = T(n − 1) + c·n = c·n(n + 1)/2 = Θ(n²)</code>. Số phép so sánh chính xác của Lomuto là:</p>
+    <span class="eq">C<sub>worst</sub>(n) = ∑<sub>k=1..n−1</sub> k = <span class="frac"><span class="num">n(n − 1)</span><span class="den">2</span></span> &nbsp;&nbsp;(tại n = 10,000: <strong>49,995,000</strong> — khớp tuyệt đối thực nghiệm!)</span>
+
+    <h3>3.3. Trường hợp trung bình (Average Case) — Chứng minh đầy đủ Θ(n log n)</h3>
+    <p>Giả sử mảng gồm <em>n</em> phần tử phân biệt có thứ tự tăng dần <code>z₁ &lt; z₂ &lt; … &lt; zₙ</code>, chọn chốt ngẫu nhiên (hoặc mọi hoán vị đồng khả năng).</p>
+    <div class="box">
+      <h4>Cách 1: Biến ngẫu nhiên chỉ thị (CLRS)</h4>
+      <p>Với mỗi cặp <code>1 ≤ i &lt; j ≤ n</code>, đặt biến chỉ thị <code>X<sub>ij</sub> = 1</code> nếu <code>zᵢ</code> được so sánh với <code>zⱼ</code> (ngược lại bằng 0). Mỗi cặp được so sánh <strong>tối đa 1 lần</strong> (chỉ so sánh với chốt; chốt bị loại sau mỗi bước phân hoạch), nên tổng số phép so sánh là <code>X = ∑<sub>i=1..n−1</sub> ∑<sub>j=i+1..n</sub> X<sub>ij</sub></code>.</p>
+      <p>Xét tập <code>Z<sub>ij</sub> = {zᵢ, z<sub>i+1</sub>, …, zⱼ}</code> có <code>j − i + 1</code> phần tử. Phần tử <em>đầu tiên</em> trong <code>Z<sub>ij</sub></code> được chọn làm chốt quyết định việc <code>zᵢ</code> và <code>zⱼ</code> có được so sánh hay không: chỉ khi nó là <code>zᵢ</code> hoặc <code>zⱼ</code> thì <code>X<sub>ij</sub> = 1</code>. Vì mỗi phần tử đồng khả năng:</p>
+      <span class="eq">P(X<sub>ij</sub> = 1) = <span class="frac"><span class="num">2</span><span class="den">j − i + 1</span></span></span>
+      <p>Theo tính tuyến tính của kỳ vọng (đặt <code>k = j − i</code>):</p>
+      <span class="eq">E[X] = ∑<sub>i=1..n−1</sub> ∑<sub>j=i+1..n</sub> <span class="frac"><span class="num">2</span><span class="den">j − i + 1</span></span> = ∑<sub>i=1..n−1</sub> ∑<sub>k=1..n−i</sub> <span class="frac"><span class="num">2</span><span class="den">k + 1</span></span> &lt; 2(n − 1)·H<sub>n</sub></span>
+      <p>Với số điều hòa <code>H<sub>n</sub> = ∑<sub>k=1..n</sub> 1/k = ln n + γ + O(1/n)</code> (<code>γ ≈ 0.5772</code>):</p>
+      <span class="eq">E[X] = 2(n + 1)(H<sub>n</sub> − 1) − 2(n − 1) = 2n ln n + (2γ − 4)n + O(ln n) ≈ 1.386 n log₂n = <strong>Θ(n log n)</strong> &nbsp;∎</span>
+    </div>
+    <div class="box green">
+      <h4>Cách 2: Đối chiếu bằng hệ thức truy hồi kỳ vọng</h4>
+      <span class="eq">T(n) = (n − 1) + <span class="frac"><span class="num">2</span><span class="den">n</span></span> ∑<sub>k=0..n−1</sub> T(k) &nbsp;⇒&nbsp; n·T(n) = (n + 1)·T(n − 1) + 2(n − 1)</span>
+      <span class="eq">Chia cho n(n+1): &nbsp; <span class="frac"><span class="num">T(n)</span><span class="den">n + 1</span></span> = <span class="frac"><span class="num">T(n − 1)</span><span class="den">n</span></span> + <span class="frac"><span class="num">2(n − 1)</span><span class="den">n(n + 1)</span></span> &nbsp;⇒&nbsp; T(n) = 2n ln n + O(n) = <strong>Θ(n log n)</strong> &nbsp;∎</span>
+    </div>
+
+    <!-- CHƯƠNG 4 -->
+    <h2 id="c4">Chương 4. Các biến thể QuickSort &amp; thuật toán đối chứng</h2>
+    <table class="data center">
+      <thead>
+        <tr><th>Thuật toán</th><th>Tốt nhất</th><th>Trung bình</th><th>Xấu nhất</th><th>Bộ nhớ phụ</th><th>Ổn định</th><th>Đặc điểm kỹ thuật</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>QS (Fixed + Lomuto)</td><td>O(n log n)</td><td>O(n log n)</td><td class="bad">O(n²)</td><td>O(log n)*</td><td>Không</td><td>Suy biến trên Sorted/Reversed &amp; Duplicates</td></tr>
+        <tr><td>QS (Fixed + Hoare)</td><td>O(n log n)</td><td>O(n log n)</td><td class="bad">O(n²)</td><td>O(log n)*</td><td>Không</td><td>Ít swap; cân bằng hơn khi trùng lặp</td></tr>
+        <tr><td>QS (Random + Lomuto)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)†</td><td>O(log n)*</td><td>Không</td><td>An toàn Sorted/Reversed, vẫn chậm Duplicates</td></tr>
+        <tr><td>QS (Random + Hoare)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)†</td><td>O(log n)*</td><td>Không</td><td>Cân bằng tốt cả 4 loại dữ liệu</td></tr>
+        <tr><td>QS (Median3 + Lomuto)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)*</td><td>Không</td><td>Trung vị 3 phần tử (lo, mid, hi)</td></tr>
+        <tr><td>QS (Median3 + Hoare)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)*</td><td>Không</td><td>Rất nhanh trên Sorted/Reversed</td></tr>
+        <tr><td>QS (Random + 3-Way)</td><td class="good">O(n)</td><td>O(n log n)</td><td>O(n²)†</td><td>O(log n)*</td><td>Không</td><td>Dutch National Flag, ổn định nhất khi trùng</td></tr>
+        <tr><td>QS (Median3 + 3-Way)</td><td class="good">O(n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)*</td><td>Không</td><td>Nhanh nhất trên Duplicates</td></tr>
+        <tr><td><strong>MergeSort</strong></td><td class="good">O(n)‡</td><td>O(n log n)</td><td class="good">O(n log n)</td><td>O(n)</td><td class="good">Có</td><td>1 buffer + skip khi <code>a[mid] ≤ a[mid+1]</code></td></tr>
+        <tr><td><strong>HeapSort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td class="good">O(n log n)</td><td class="good">O(1)</td><td>Không</td><td>Iterative tại chỗ, không đệ quy</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">* Stack vật lý O(log n) nhờ khử đệ quy đuôi (đệ quy nhánh nhỏ hơn trước). † Xác suất rơi vào O(n²) cực nhỏ. ‡ Nhờ kiểm tra bỏ qua trộn khi hai nửa đã có thứ tự. Trước khi phân hoạch Hoare, chốt được hoán đổi về <code>a[lo]</code> để đảm bảo không lặp vô hạn.</p>
+
+    <!-- CHƯƠNG 5 -->
+    <h2 id="c5" class="page-break">Chương 5. Thiết kế và kết quả thực nghiệm (C++17)</h2>
+    <p><strong>Môi trường đo:</strong> Windows (x64), 16 logical cores, 15.7 GB RAM, trình biên dịch <strong>MSVC 1952 (<code>/std:c++17 /O2</code>)</strong>. Dữ liệu cố định <code>kBaseSeed = 42</code> gồm 4 phân bố: <em>Random</em> ([0, 10n)), <em>Sorted</em>, <em>Reversed</em>, <em>Duplicates</em> (10 khóa 0..9).</p>
+
+    <h3>5.1. Bảng thời gian chạy trung bình (ms) — trích từ <code>results/summary_tables.md</code></h3>
+    <h4>A. Ngẫu nhiên (Random)</h4>
+    <table class="data">
+      <thead><tr><th>Thuật toán</th><th>n=1,000</th><th>n=2,000</th><th>n=5,000</th><th>n=10,000</th><th>n=25,000</th><th>n=50,000</th></tr></thead>
+      <tbody>
+        <tr><td>QS (Fixed + Lomuto)</td><td>0.108</td><td>0.220</td><td>0.698</td><td class="good">1.141</td><td>3.560</td><td>7.059</td></tr>
+        <tr><td>QS (Fixed + Hoare)</td><td>0.100</td><td>0.226</td><td>0.496</td><td>1.215</td><td>3.866</td><td>9.649</td></tr>
+        <tr><td>QS (Random + Lomuto)</td><td>0.097</td><td>0.231</td><td>0.562</td><td>1.496</td><td>4.204</td><td>8.797</td></tr>
+        <tr><td>QS (Random + Hoare)</td><td>0.244</td><td>0.302</td><td>0.611</td><td>1.769</td><td>5.629</td><td>11.246</td></tr>
+        <tr><td>QS (Median3 + Lomuto)</td><td>0.097</td><td>0.176</td><td>0.521</td><td>1.624</td><td>4.545</td><td>9.223</td></tr>
+        <tr><td>QS (Median3 + Hoare)</td><td>0.111</td><td>0.218</td><td>0.684</td><td>1.383</td><td>4.357</td><td>8.041</td></tr>
+        <tr><td>QS (Random + 3-Way)</td><td>0.113</td><td>0.254</td><td>0.715</td><td>1.892</td><td>5.756</td><td>8.273</td></tr>
+        <tr><td>QS (Median3 + 3-Way)</td><td>0.103</td><td>0.229</td><td>0.598</td><td>1.675</td><td>4.847</td><td>7.569</td></tr>
+        <tr><td>MergeSort</td><td>0.084</td><td>0.169</td><td>0.454</td><td>1.526</td><td>4.064</td><td class="good">5.798</td></tr>
+        <tr><td>HeapSort</td><td class="good">0.054</td><td class="good">0.122</td><td class="good">0.354</td><td>1.421</td><td class="good">3.550</td><td class="good">4.912</td></tr>
+      </tbody>
+    </table>
+
+    <h4>B. Đã sắp xếp (Sorted)</h4>
+    <table class="data">
+      <thead><tr><th>Thuật toán</th><th>n=1,000</th><th>n=2,000</th><th>n=5,000</th><th>n=10,000</th><th>n=25,000</th><th>n=50,000</th></tr></thead>
+      <tbody>
+        <tr><td>QS (Fixed + Lomuto)</td><td>0.919</td><td>3.100</td><td>15.202</td><td class="bad">79.062</td><td class="muted">*(bỏ qua)*</td><td class="muted">*(bỏ qua)*</td></tr>
+        <tr><td>QS (Fixed + Hoare)</td><td>0.683</td><td>2.878</td><td>14.033</td><td class="bad">63.400</td><td class="muted">*(bỏ qua)*</td><td class="muted">*(bỏ qua)*</td></tr>
+        <tr><td>QS (Random + Lomuto)</td><td>0.067</td><td>0.143</td><td>0.379</td><td>0.677</td><td>1.651</td><td>3.636</td></tr>
+        <tr><td>QS (Random + Hoare)</td><td>0.102</td><td>0.155</td><td>0.790</td><td>0.847</td><td>2.058</td><td>4.284</td></tr>
+        <tr><td>QS (Median3 + Lomuto)</td><td>0.033</td><td>0.049</td><td>0.181</td><td>0.272</td><td>0.826</td><td>1.656</td></tr>
+        <tr><td>QS (Median3 + Hoare)</td><td>0.043</td><td>0.062</td><td>0.219</td><td>0.390</td><td>0.739</td><td>1.841</td></tr>
+        <tr><td>QS (Random + 3-Way)</td><td>0.106</td><td>0.199</td><td>0.582</td><td>0.912</td><td>2.553</td><td>4.969</td></tr>
+        <tr><td>QS (Median3 + 3-Way)</td><td>0.104</td><td>0.255</td><td>0.872</td><td>1.880</td><td>8.338</td><td class="bad">20.599</td></tr>
+        <tr><td>MergeSort</td><td class="good">0.010</td><td class="good">0.033</td><td class="good">0.095</td><td class="good">0.136</td><td class="good">0.300</td><td class="good">0.615</td></tr>
+        <tr><td>HeapSort</td><td>0.046</td><td>0.150</td><td>0.416</td><td>0.779</td><td>2.417</td><td>5.231</td></tr>
+      </tbody>
+    </table>
+
+    <h4>C. Sắp xếp ngược (Reversed)</h4>
+    <table class="data">
+      <thead><tr><th>Thuật toán</th><th>n=1,000</th><th>n=2,000</th><th>n=5,000</th><th>n=10,000</th><th>n=25,000</th><th>n=50,000</th></tr></thead>
+      <tbody>
+        <tr><td>QS (Fixed + Lomuto)</td><td>0.792</td><td>4.096</td><td>21.359</td><td class="bad">83.765</td><td class="muted">*(bỏ qua)*</td><td class="muted">*(bỏ qua)*</td></tr>
+        <tr><td>QS (Fixed + Hoare)</td><td>0.618</td><td>3.248</td><td>17.022</td><td class="bad">75.376</td><td class="muted">*(bỏ qua)*</td><td class="muted">*(bỏ qua)*</td></tr>
+        <tr><td>QS (Random + Lomuto)</td><td>0.059</td><td>0.141</td><td>0.397</td><td>0.720</td><td>2.147</td><td>4.398</td></tr>
+        <tr><td>QS (Random + Hoare)</td><td>0.104</td><td>0.180</td><td>0.511</td><td>0.847</td><td>2.245</td><td>5.046</td></tr>
+        <tr><td>QS (Median3 + Lomuto)</td><td>0.038</td><td>0.136</td><td>0.313</td><td>0.589</td><td>1.606</td><td>4.084</td></tr>
+        <tr><td>QS (Median3 + Hoare)</td><td class="good">0.028</td><td>0.120</td><td class="good">0.251</td><td class="good">0.325</td><td class="good">0.951</td><td class="good">1.827</td></tr>
+        <tr><td>QS (Random + 3-Way)</td><td>0.082</td><td>0.157</td><td>0.454</td><td>0.906</td><td>2.351</td><td>5.468</td></tr>
+        <tr><td>QS (Median3 + 3-Way)</td><td>0.084</td><td>0.118</td><td>0.767</td><td>1.722</td><td>5.730</td><td>16.080</td></tr>
+        <tr><td>MergeSort</td><td>0.054</td><td class="good">0.098</td><td>0.505</td><td>0.762</td><td>1.813</td><td>4.306</td></tr>
+        <tr><td>HeapSort</td><td>0.044</td><td>0.187</td><td>0.327</td><td>0.753</td><td>2.155</td><td>4.359</td></tr>
+      </tbody>
+    </table>
+
+    <h4>D. Nhiều phần tử trùng lặp (Duplicates, 10 khóa)</h4>
+    <table class="data">
+      <thead><tr><th>Thuật toán</th><th>n=1,000</th><th>n=2,000</th><th>n=5,000</th><th>n=10,000</th><th>n=25,000</th><th>n=50,000</th></tr></thead>
+      <tbody>
+        <tr><td>QS (Fixed + Lomuto)</td><td>0.147</td><td>0.639</td><td>2.520</td><td class="bad">10.226</td><td class="bad">62.385</td><td class="bad">259.498</td></tr>
+        <tr><td>QS (Fixed + Hoare)</td><td>0.050</td><td>0.103</td><td>0.259</td><td>0.677</td><td>1.432</td><td>3.387</td></tr>
+        <tr><td>QS (Random + Lomuto)</td><td>0.165</td><td>0.651</td><td>2.789</td><td class="bad">10.769</td><td class="bad">59.171</td><td class="bad">249.334</td></tr>
+        <tr><td>QS (Random + Hoare)</td><td>0.083</td><td>0.171</td><td>0.437</td><td>1.110</td><td>2.517</td><td>4.330</td></tr>
+        <tr><td>QS (Median3 + Lomuto)</td><td>0.213</td><td>0.546</td><td>2.796</td><td class="bad">11.388</td><td class="bad">57.753</td><td class="bad">239.297</td></tr>
+        <tr><td>QS (Median3 + Hoare)</td><td>0.084</td><td>0.110</td><td>0.296</td><td>0.573</td><td>1.560</td><td>3.833</td></tr>
+        <tr><td>QS (Random + 3-Way)</td><td>0.030</td><td class="good">0.049</td><td class="good">0.135</td><td>0.364</td><td>0.782</td><td class="good">1.808</td></tr>
+        <tr><td>QS (Median3 + 3-Way)</td><td class="good">0.022</td><td>0.126</td><td>0.181</td><td class="good">0.326</td><td class="good">0.677</td><td class="good">1.533</td></tr>
+        <tr><td>MergeSort</td><td>0.075</td><td>0.153</td><td>0.504</td><td>1.121</td><td>2.887</td><td>6.811</td></tr>
+        <tr><td>HeapSort</td><td>0.052</td><td>0.107</td><td>0.432</td><td>0.794</td><td>2.578</td><td>5.114</td></tr>
+      </tbody>
+    </table>
+
+    <h4>E. Chi tiết số phép so sánh / hoán đổi tại n = 10,000</h4>
+    <table class="data">
+      <thead><tr><th>Thuật toán</th><th>Random (cmp / swap)</th><th>Sorted (cmp / swap)</th><th>Reversed (cmp / swap)</th><th>Duplicates (cmp / swap)</th></tr></thead>
+      <tbody>
+        <tr><td>QS (Fixed + Lomuto)</td><td>150,045 / 81,343</td><td class="bad">49,995,000 / 19,998</td><td class="bad">49,995,000 / 14,998</td><td class="bad">5,034,335 / 25,037</td></tr>
+        <tr><td>QS (Fixed + Hoare)</td><td>210,182 / 31,245</td><td class="bad">50,014,998 / 0</td><td class="bad">50,019,998 / 5,000</td><td>161,497 / 55,817</td></tr>
+        <tr><td>QS (Random + Lomuto)</td><td>165,143 / 81,236</td><td>172,118 / 9,906</td><td>159,739 / 63,424</td><td class="bad">5,041,622 / 25,054</td></tr>
+        <tr><td>QS (Random + Hoare)</td><td>206,728 / 38,070</td><td>199,803 / 14,462</td><td>195,367 / 19,450</td><td>161,898 / 62,517</td></tr>
+        <tr><td>QS (Median3 + Lomuto)</td><td>147,741 / 74,817</td><td>125,439 / 11,808</td><td>239,905 / 140,544</td><td class="bad">5,065,640 / 28,140</td></tr>
+        <tr><td>QS (Median3 + Hoare)</td><td>207,667 / 37,861</td><td>171,645 / 13,332</td><td>171,658 / 18,330</td><td>192,000 / 61,572</td></tr>
+        <tr><td>QS (Random + 3-Way)</td><td>230,142 / 151,899</td><td>224,562 / 148,692</td><td>230,244 / 160,032</td><td class="good">63,710 / 24,887</td></tr>
+        <tr><td>QS (Median3 + 3-Way)</td><td>210,058 / 131,215</td><td>1,433,630 / 721,760</td><td>1,042,838 / 530,422</td><td class="good">67,509 / 25,761</td></tr>
+        <tr><td>MergeSort</td><td>126,489 / 126,567</td><td class="good">9,999 / 0</td><td>74,607 / 133,616</td><td>122,448 / 125,441</td></tr>
+        <tr><td>HeapSort</td><td>235,611 / 124,359</td><td>244,460 / 131,956</td><td>226,682 / 116,696</td><td>217,707 / 112,540</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.2. Biểu đồ thực nghiệm</h3>
+    <figure><img src="../results/charts/runtime_all_n10k.svg" alt="Runtime 10k" /><figcaption>Hình 1. Thời gian chạy của toàn bộ 10 thuật toán (n = 1.000 → 10.000) trên 4 loại dữ liệu.</figcaption></figure>
+    <figure><img src="../results/charts/runtime_nlogn_n50k.svg" alt="Runtime 50k" /><figcaption>Hình 2. So sánh chi tiết nhóm O(n log n) tới n = 50.000 (loại QS-Fixed trên Sorted/Reversed).</figcaption></figure>
+    <figure><img src="../results/charts/comparisons_n10k.svg" alt="Comparisons 10k" /><figcaption>Hình 3. Số phép so sánh thực tế đối chiếu trực tiếp với lý thuyết O(n log n) và O(n²).</figcaption></figure>
+    <figure><img src="../results/charts/bar_n50k_comparison.svg" alt="Bar 50k" /><figcaption>Hình 4. Biểu đồ cột so sánh trực diện tại n = 50.000 trên 4 loại dữ liệu.</figcaption></figure>
+
+    <h3>5.3. Phân tích và nhận xét chuyên sâu</h3>
+    <div class="box red">
+      <strong>1. Suy biến O(n²) của chốt cố định:</strong> Tại n = 10.000 trên <code>Sorted</code> và <code>Reversed</code>, <code>QS-Fixed-Lomuto</code> thực hiện đúng <strong>49,995,000 phép so sánh</strong> (<code>= n(n−1)/2</code>), tốn <strong>79.1–83.8 ms</strong> — chậm hơn <strong>200–250×</strong> so với <code>QS-Median3-Hoare</code> (0.33–0.39 ms).
+    </div>
+    <div class="box red">
+      <strong>2. Sụp đổ của phân hoạch Lomuto khi trùng lặp:</strong> Tại n = 50.000 (10 khóa), cả 3 biến thể Lomuto đều mất <strong>239–259 ms</strong> (~125.2 triệu phép so sánh). Ngược lại, <strong>3-Way QuickSort</strong> chỉ mất <strong>1.53–1.81 ms</strong> — <strong>nhanh hơn Lomuto ~138–169×</strong>, nhanh hơn MergeSort/HeapSort 3.3–4.4×!
+    </div>
+    <div class="box green">
+      <strong>3. Trên Random (n = 50.000) &amp; MergeSort trên Sorted:</strong> Dưới tối ưu MSVC <code>/O2</code>, <strong>HeapSort (4.91 ms)</strong> và <strong>MergeSort (5.80 ms)</strong> nhỉnh hơn QuickSort (7.06–11.25 ms) trên Random do vòng lặp gọn nhẹ và ít branch misprediction. Trên <code>Sorted</code> (n = 50.000), MergeSort có tối ưu skip chỉ tốn <strong>0.615 ms</strong> (0 lần ghi).
+    </div>
+    <div class="box amber">
+      <strong>4. Phát hiện về Median3 + 3-Way trên Sorted/Reversed:</strong> Phép <code>swap(a[lo], a[p_idx])</code> kết hợp Dutch National Flag làm lệch vị trí giữa <code>a[mid]</code> khiến <code>QS-Median3-3Way</code> lên <strong>20.60 ms</strong> (Sorted 50k), trong khi <strong><code>QS-Random-3Way</code></strong> giữ ổn định O(n log n) (<strong>4.97 ms</strong>). Điều này giải thích vì sao thư viện chuẩn (<code>std::sort</code>) dùng <strong>IntroSort</strong>.
+    </div>
+
+    <!-- CHƯƠNG 6 -->
+    <h2 id="c6">Chương 6. Phần mở rộng: 4 bài luyện tập LeetCode</h2>
+    <p>Toàn bộ mã nguồn đặt tại <code>src/leetcode.hpp</code> và vượt qua kiểm thử tự động trong <code>src/tests.hpp</code>:</p>
+    <table class="data left">
+      <thead><tr><th>Bài toán</th><th>Ý tưởng liên hệ Đề 5</th><th>Thời gian</th><th>Bộ nhớ phụ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>LC 912 — Sort an Array</strong></td><td>Cài đặt đối chứng MergeSort, HeapSort và QuickSort 3-Way chốt ngẫu nhiên.</td><td>O(n log n)</td><td>O(n) / O(1) / O(log n)</td></tr>
+        <tr><td><strong>LC 215 — Kth Largest Element</strong></td><td><strong>QuickSelect 3 nhánh</strong> (giảm để trị): bỏ nhánh không chứa chỉ số <code>n − k</code>.</td><td>TB O(n)</td><td>O(1)</td></tr>
+        <tr><td><strong>LC 75 — Sort Colors</strong></td><td>Phân hoạch 3 nhánh <strong>Dutch National Flag</strong> (3 con trỏ <code>low, mid, high</code>).</td><td>O(n)</td><td>O(1)</td></tr>
+        <tr><td><strong>LC 50 — Pow(x, n)</strong></td><td>Lũy thừa nhị phân (chia để trị), ép kiểu <code>int64_t</code> tránh tràn <code>INT_MIN</code>.</td><td>O(log |n|)</td><td>O(log |n|) / O(1)</td></tr>
+      </tbody>
+    </table>
+
+    <!-- CHƯƠNG 7 -->
+    <h2 id="c7">Chương 7. Kết luận &amp; Tái lập thực nghiệm</h2>
+    <ul>
+      <li><strong>Nhiều khóa trùng lặp:</strong> chọn <strong>QuickSort 3-Way (Random)</strong>.</li>
+      <li><strong>Cần tính ổn định (stable):</strong> chọn <strong>MergeSort</strong>.</li>
+      <li><strong>Giới hạn RAM / bảo đảm O(n log n) tuyệt đối:</strong> chọn <strong>HeapSort</strong> hoặc lai <strong>IntroSort</strong> (<code>std::sort</code>).</li>
+    </ul>
+    <pre># Chạy trọn bộ trên Windows PowerShell (biên dịch + test + benchmark + 4 SVG + 4 LeetCode):
+.\run_demo.ps1
+
+# Hoặc trên Linux / macOS / MinGW (g++):
+g++ -std=c++17 -O2 -Isrc src/main.cpp -o build/de5_quicksort &amp;&amp; ./build/de5_quicksort all</pre>
+  </main>
+</body>
+</html>

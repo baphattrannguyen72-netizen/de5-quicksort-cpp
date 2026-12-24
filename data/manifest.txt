@@ -1,0 +1,11 @@
+# Dataset Manifest - De 5: QuickSort (C++17)
+BaseSeed = 42
+SampleSize = 100
+DatasetTypes:
+  - random     : int[n], uniform in [0, 10*n)
+  - sorted     : int[n], [0, 1, ..., n-1]
+  - reversed   : int[n], [n, n-1, ..., 1]
+  - duplicates : int[n], uniform in [0, 10) (10 distinct keys)
+BenchmarkSizes:
+  - Standard (all 10 algorithms): 1000, 2000, 5000, 10000
+  - Extended (O(n log n) algorithms): 25000, 50000

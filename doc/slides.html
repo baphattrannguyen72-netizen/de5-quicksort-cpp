@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide Đề 5 (C++17) — Giải thuật đệ quy &amp; Phân tích QuickSort</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #ffffff; --ink: #0f172a; --muted: #475569;
+      --accent: #2563eb; --accent2: #059669; --danger: #dc2626; --border: #e2e8f0; --soft: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg); color: var(--ink);
+      height: 100vh; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .deck {
+      width: 94vw; max-width: 1280px; aspect-ratio: 16 / 9; position: relative;
+      background: var(--surface); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45); overflow: hidden;
+    }
+    .slide { display: none; width: 100%; height: 100%; padding: 48px 60px 58px; flex-direction: column; background: #fff; }
+    .slide.active { display: flex; }
+    .slide.cover {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0284c7 100%);
+      color: #fff; justify-content: center; align-items: flex-start; padding: 72px 84px;
+    }
+    .badge {
+      display: inline-block; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+      color: #e0f2fe; font-size: 14px; font-weight: 600; letter-spacing: 0.04em;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 20px; text-transform: uppercase;
+    }
+    .cover h1 { font-size: 46px; line-height: 1.15; margin-bottom: 18px; }
+    .cover p.subtitle { font-size: 20px; color: #dbeafe; max-width: 800px; line-height: 1.5; margin-bottom: 34px; }
+    .cover .meta { font-size: 15px; color: #e2e8f0; line-height: 1.75; border-left: 3px solid #38bdf8; padding-left: 18px; }
+    h2.title { font-size: 30px; color: #0f172a; margin-bottom: 6px; padding-bottom: 10px; border-bottom: 3px solid var(--accent); display: inline-block; }
+    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .content { margin-top: 20px; flex: 1; font-size: 17px; line-height: 1.55; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+    .card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .card h3 { font-size: 18px; margin-bottom: 8px; color: #1e3a8a; }
+    .card.green { border-top: 4px solid var(--accent2); }
+    .card.red { border-top: 4px solid var(--danger); }
+    .card.blue { border-top: 4px solid var(--accent); }
+    ul { padding-left: 20px; } li { margin-bottom: 7px; }
+    .math { font-family: "Cambria Math", "Consolas", monospace; background: #eff6ff; color: #1e3a8a; padding: 8px 12px; border-radius: 8px; margin: 8px 0; font-size: 15px; display: block; }
+    code { font-family: "Consolas", monospace; background: var(--soft); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #1e293b; color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    td.bad { color: #dc2626; font-weight: 700; }
+    td.good { color: #059669; font-weight: 700; }
+    .chart-wrap { flex: 1; display: flex; align-items: center; justify-content: center; margin-top: 10px; overflow: hidden; }
+    .chart-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .footer-bar {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 40px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #64748b;
+      background: rgba(248,250,252,0.92); border-top: 1px solid var(--border);
+    }
+    .controls { margin-top: 14px; display: flex; align-items: center; gap: 12px; color: #cbd5e1; font-size: 14px; }
+    .controls button { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 7px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    .controls button:hover { background: #2563eb; border-color: #2563eb; }
+    @page { size: 16in 9in; margin: 0; }
+    @media print {
+      body { background: #fff; height: auto; overflow: visible; }
+      .controls, .footer-bar { display: none; }
+      .deck { width: 100%; max-width: none; box-shadow: none; border-radius: 0; aspect-ratio: auto; }
+      .slide { display: flex !important; page-break-after: always; width: 16in; height: 9in; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <section class="slide cover active">
+      <div class="badge">Đề 5 &bull; C++17 &bull; Thiết kế &amp; Phân tích Giải thuật</div>
+      <h1>Giải thuật đệ quy &amp;<br/>Phân tích QuickSort</h1>
+      <p class="subtitle">Hệ thức truy hồi, chứng minh kỳ vọng O(n log n), thực nghiệm C++17 với 8 biến thể QuickSort đối chứng MergeSort &amp; HeapSort trên 4 loại dữ liệu, cùng 4 bài LeetCode.</p>
+      <div class="meta">
+        <div><strong>Nhóm:</strong> &lt;STTNhom&gt; &nbsp;|&nbsp; <strong>Commit:</strong> <code>&lt;git rev-parse HEAD&gt;</code></div>
+        <div><strong>Thành viên:</strong> Trần Nguyễn Bá Phát (&lt;2551012013&gt;) &bull; Đặng Xuân Hoàng (&lt;2551012006&gt;) &bull; Đinh Quang Hiếu (&lt;2551012005&gt;)</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Mục 1 &bull; Tổng quan</div>
+      <h2 class="title">Mục tiêu &amp; Phạm vi thực hiện</h2>
+      <div class="content grid2">
+        <div class="card blue">
+          <h3>Phần lý thuyết</h3>
+          <ul>
+            <li>Kỹ thuật thiết kế giải thuật đệ quy (Chia để trị, Giảm để trị, Khử đệ quy đuôi).</li>
+            <li>3 phương pháp giải hệ thức truy hồi: <strong>Thế, Cây đệ quy, Định lý Master</strong> (mỗi PP ≥ 2 ví dụ).</li>
+            <li>Phân tích QuickSort: <strong>Tốt nhất, Xấu nhất, Trung bình</strong> (CM đầy đủ O(n log n)).</li>
+          </ul>
+        </div>
+        <div class="card green">
+          <h3>Phần thực nghiệm tái lập (C++17)</h3>
+          <ul>
+            <li><strong>8 biến thể QuickSort:</strong> Fixed / Random / Median3 × Lomuto / Hoare / 3-Way.</li>
+            <li><strong>2 thuật toán đối chứng:</strong> MergeSort &amp; HeapSort.</li>
+            <li><strong>4 loại dữ liệu</strong> (<code>kBaseSeed = 42</code>): Random, Sorted, Reversed, Duplicates.</li>
+            <li><strong>4 bài LeetCode:</strong> 912, 215, 75, 50.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Lý thuyết</div>
+      <h2 class="title">3 Phương pháp giải hệ thức truy hồi</h2>
+      <div class="content grid3">
+        <div class="card blue">
+          <h3>1. Phương pháp thế</h3>
+          <p>Đoán cận nghiệm rồi chứng minh bằng <strong>quy nạp</strong>.</p>
+          <span class="math">T(n) = 2T(n/2) + n<br/>⇒ T(n) ≤ cn log n</span>
+          <span class="math">T(n) = T(n-1) + n<br/>⇒ T(n) = Θ(n²)</span>
+          <p class="note">+ Kỹ thuật trừ bậc thấp (cn − b).</p>
+        </div>
+        <div class="card green">
+          <h3>2. Cây đệ quy</h3>
+          <p>Cộng chi phí từng mức rồi cộng toàn cây.</p>
+          <span class="math">2T(n/2) + n:<br/>log₂n mức × n = Θ(n log n)</span>
+          <span class="math">T(n/3)+T(2n/3)+cn:<br/>mức ∈ [log₃n, log₃/₂n] ⇒ Θ(n log n)</span>
+        </div>
+        <div class="card blue">
+          <h3>3. Định lý Master</h3>
+          <p>T(n) = aT(n/b) + f(n), so f(n) với n<sup>log<sub>b</sub>a</sup>.</p>
+          <span class="math">4T(n/2)+n ⇒ Θ(n²) [C1]</span>
+          <span class="math">2T(n/2)+n ⇒ Θ(n log n) [C2]</span>
+          <span class="math">T(n/2)+1 ⇒ Θ(log n) [C2]</span>
+          <span class="math">2T(n/2)+n² ⇒ Θ(n²) [C3]</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Lý thuyết</div>
+      <h2 class="title">QuickSort: Tốt nhất &amp; Xấu nhất</h2>
+      <div class="content grid2">
+        <div class="card green">
+          <h3>Trường hợp tốt nhất: Θ(n log n)</h3>
+          <span class="math">T(n) = 2T(n/2) + Θ(n)</span>
+          <p>Master (a = 2, b = 2, k = 0) ⇒ <strong>Θ(n log n)</strong>.</p>
+        </div>
+        <div class="card red">
+          <h3>Trường hợp xấu nhất: Θ(n²)</h3>
+          <span class="math">T(n) = T(n−1) + cn = c·n(n+1)/2</span>
+          <p>So sánh Lomuto: <strong>n(n−1)/2</strong> = <strong>49,995,000</strong> tại n = 10,000 (khớp 100% log C++17!).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Chứng minh trọng tâm</div>
+      <h2 class="title">QuickSort trung bình: O(n log n)</h2>
+      <div class="content grid2">
+        <div class="card blue">
+          <h3>Biến ngẫu nhiên chỉ thị (CLRS)</h3>
+          <ul>
+            <li>z₁ &lt; z₂ &lt; … &lt; zₙ; Xᵢⱼ = 1 nếu zᵢ so sánh với zⱼ (tối đa 1 lần).</li>
+            <li>Chỉ so sánh khi phần tử đầu tiên được chọn làm chốt trong {zᵢ…zⱼ} là zᵢ hoặc zⱼ.</li>
+          </ul>
+          <span class="math">P(Xᵢⱼ = 1) = 2 / (j − i + 1)</span>
+        </div>
+        <div class="card green">
+          <h3>Tính kỳ vọng E[X]</h3>
+          <span class="math">E[X] = Σᵢ₌₁ⁿ⁻¹ Σₖ₌₁ⁿ⁻ⁱ 2 / (k + 1) &lt; 2n · Hₙ</span>
+          <span class="math">Hₙ = ln n + O(1) ⇒ E[X] = 2n ln n + O(n)</span>
+          <p>Xấp xỉ <strong>1.386 n log₂ n</strong> = <strong>Θ(n log n)</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Hiện thực C++17</div>
+      <h2 class="title">Các biến thể &amp; Tối ưu cài đặt</h2>
+      <div class="content">
+        <table>
+          <thead><tr><th>Kỹ thuật</th><th>Đặc điểm</th><th>Tối ưu áp dụng (<code>src/sorting.hpp</code>)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Chọn chốt</strong></td><td>Fixed (<code>a[lo]</code>) &bull; Random (<code>mt19937</code>) &bull; Median3</td><td>Đưa chốt về <code>a[lo]</code> trước Hoare tránh lặp vô hạn</td></tr>
+            <tr><td><strong>Lomuto</strong></td><td>1 con trỏ duyệt; gom <code>&lt;= pivot</code> về trái</td><td>Dễ cài nhưng sụp đổ trên dữ liệu trùng lặp</td></tr>
+            <tr><td><strong>Hoare</strong></td><td>2 con trỏ ngược chiều; ít swap hơn ~2–3×</td><td>Cân bằng hai phía khi nhiều phần tử bằng chốt</td></tr>
+            <tr><td><strong>3-Way (DNF)</strong></td><td>3 vùng <code>&lt; p</code>, <code>== p</code>, <code>&gt; p</code></td><td>Loại bỏ hoàn toàn phần tử trùng khỏi đệ quy</td></tr>
+            <tr><td><strong>MergeSort</strong></td><td>Ổn định, O(n log n), RAM O(n)</td><td>1 buffer tái sử dụng + skip khi <code>a[mid] &lt;= a[mid+1]</code></td></tr>
+            <tr><td><strong>HeapSort</strong></td><td>Tại chỗ O(1), O(n log n) mọi trường hợp</td><td>Vòng lặp iterative, không dùng đệ quy</td></tr>
+          </tbody>
+        </table>
+        <p class="note"><strong>Khử đệ quy đuôi:</strong> Luôn đệ quy nhánh nhỏ hơn trước → stack vật lý O(log n), chạy an toàn n = 10,000 Sorted/Reversed.</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Mục 2–3 &bull; Môi trường</div>
+      <h2 class="title">Cấu hình máy &amp; Chạy tái lập 1 lệnh</h2>
+      <div class="content grid2">
+        <div class="card blue">
+          <h3>Môi trường thực nghiệm</h3>
+          <ul>
+            <li><strong>OS:</strong> Microsoft Windows (x64)</li>
+            <li><strong>CPU / RAM:</strong> 16 logical cores, 15.7 GB</li>
+            <li><strong>Compiler:</strong> MSVC 1952 (<code>/std:c++17 /O2</code>)</li>
+            <li><strong>Seed:</strong> <code>kBaseSeed = 42</code> (zero external libs)</li>
+          </ul>
+        </div>
+        <div class="card green">
+          <h3>Lệnh tái lập (Windows / Linux)</h3>
+          <span class="math">.\run_demo.ps1</span>
+          <span class="math">g++ -std=c++17 -O2 -Isrc src/main.cpp -o build/de5_quicksort &amp;&amp; ./build/de5_quicksort all</span>
+          <p class="note">Chạy xong ~30 giây: env + commit + unit test + 232 dòng CSV + 4 SVG + 4 LeetCode.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Mục 4 &bull; Kết quả C++17</div>
+      <h2 class="title">Thời gian chạy (ms) tại n = 10,000 &amp; n = 50,000</h2>
+      <div class="content">
+        <table>
+          <thead>
+            <tr><th>Thuật toán</th><th>Random (10k)</th><th>Sorted (10k)</th><th>Reversed (10k)</th><th>Duplicates (10k)</th><th>Duplicates (50k)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>QS (Fixed + Lomuto)</td><td class="good">1.141</td><td class="bad">79.062</td><td class="bad">83.765</td><td class="bad">10.226</td><td class="bad">259.498</td></tr>
+            <tr><td>QS (Fixed + Hoare)</td><td>1.215</td><td class="bad">63.400</td><td class="bad">75.376</td><td>0.677</td><td>3.387</td></tr>
+            <tr><td>QS (Random + Lomuto)</td><td>1.496</td><td>0.677</td><td>0.720</td><td class="bad">10.769</td><td class="bad">249.334</td></tr>
+            <tr><td>QS (Random + Hoare)</td><td>1.769</td><td>0.847</td><td>0.847</td><td>1.110</td><td>4.330</td></tr>
+            <tr><td>QS (Median3 + Lomuto)</td><td>1.624</td><td>0.272</td><td>0.589</td><td class="bad">11.388</td><td class="bad">239.297</td></tr>
+            <tr><td>QS (Median3 + Hoare)</td><td>1.383</td><td>0.390</td><td class="good">0.325</td><td>0.573</td><td>3.833</td></tr>
+            <tr><td>QS (Random + 3-Way)</td><td>1.892</td><td>0.912</td><td>0.906</td><td class="good">0.364</td><td class="good">1.808</td></tr>
+            <tr><td>QS (Median3 + 3-Way)</td><td>1.675</td><td>1.880</td><td>1.722</td><td class="good">0.326</td><td class="good">1.533</td></tr>
+            <tr><td>MergeSort</td><td>1.526</td><td class="good">0.136</td><td>0.762</td><td>1.121</td><td>6.811</td></tr>
+            <tr><td>HeapSort</td><td>1.421</td><td>0.779</td><td>0.753</td><td>0.794</td><td>5.114</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Đỏ: suy biến O(n²). Xanh: nhanh nhất từng cột. Số liệu đầy đủ tại <code>results/summary_tables.md</code>.</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Biểu đồ 1 (C++17)</div>
+      <h2 class="title">Thời gian chạy — 10 thuật toán (n = 1,000 … 10,000)</h2>
+      <div class="chart-wrap"><img src="../results/charts/runtime_all_n10k.svg" alt="Runtime 10k" /></div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Biểu đồ 2 (C++17)</div>
+      <h2 class="title">Zoom nhóm O(n log n) — tới n = 50,000</h2>
+      <div class="chart-wrap"><img src="../results/charts/runtime_nlogn_n50k.svg" alt="Runtime 50k" /></div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Biểu đồ 3 (C++17)</div>
+      <h2 class="title">Số phép so sánh — đối chiếu lý thuyết</h2>
+      <div class="chart-wrap"><img src="../results/charts/comparisons_n10k.svg" alt="Comparisons 10k" /></div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Biểu đồ 4 (C++17)</div>
+      <h2 class="title">So sánh trực diện tại n = 50,000</h2>
+      <div class="chart-wrap"><img src="../results/charts/bar_n50k_comparison.svg" alt="Bar 50k" /></div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Phân tích kết quả C++17</div>
+      <h2 class="title">4 Nhận định rút ra từ thực nghiệm</h2>
+      <div class="content grid2">
+        <div class="card red">
+          <h3>1. Fixed Pivot đúng chuẩn O(n²)</h3>
+          <p>Sorted/Reversed (n=10k): <strong>49,995,000</strong> so sánh (<code>n(n-1)/2</code>), chậm hơn <strong>200–250×</strong> so với Median3-Hoare (0.33–0.39 ms).</p>
+        </div>
+        <div class="card red">
+          <h3>2. Lomuto sụp đổ khi trùng lặp</h3>
+          <p>Tại n=50k: <strong>3 biến thể Lomuto</strong> mất <strong>239–259 ms</strong> (125M so sánh) vs <strong>3-Way chỉ 1.53–1.81 ms</strong> (nhanh hơn <strong>~138–169×</strong>).</p>
+        </div>
+        <div class="card green">
+          <h3>3. Random 50k &amp; MergeSort Sorted</h3>
+          <p>MSVC <code>/O2</code>: Random 50k ghi nhận HeapSort (4.91 ms) &amp; MergeSort (5.80 ms) dẫn đầu. Sorted 50k: MergeSort skip chỉ <strong>0.615 ms</strong> (0 ghi).</p>
+        </div>
+        <div class="card blue">
+          <h3>4. Median3 + 3-Way lệch chốt</h3>
+          <p>Hoán đổi chốt với DNF làm lệch <code>a[mid]</code> trên Sorted/Reversed (20.6 ms @ 50k); <strong>Random + 3-Way</strong> ổn định O(n log n) (4.97 ms).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Mục 6 &bull; Phần mở rộng</div>
+      <h2 class="title">4 bài luyện tập LeetCode (C++17)</h2>
+      <div class="content grid2">
+        <div class="card blue"><h3>LC 912 — Sort an Array</h3><p>MergeSort, HeapSort, QuickSort 3-Way chốt ngẫu nhiên. <strong>O(n log n)</strong> mọi test.</p></div>
+        <div class="card green"><h3>LC 215 — Kth Largest Element</h3><p><strong>QuickSelect 3 nhánh</strong> (giảm để trị). Trung bình <strong>O(n)</strong> cả khi nhiều trùng lặp.</p></div>
+        <div class="card blue"><h3>LC 75 — Sort Colors</h3><p>Dutch National Flag (<code>low, mid, high</code>). <strong>O(n)</strong> thời gian, <strong>O(1)</strong> bộ nhớ.</p></div>
+        <div class="card green"><h3>LC 50 — Pow(x, n)</h3><p>Lũy thừa nhị phân: <strong>O(log |n|)</strong>. Ép <code>int64_t</code> xử lý an toàn <code>INT_MIN</code>.</p></div>
+      </div>
+    </section>
+
+    <section class="slide cover">
+      <div class="badge">Kết luận</div>
+      <h1>Cảm ơn thầy/cô đã lắng nghe!</h1>
+      <p class="subtitle">Toàn bộ mã nguồn C++17, dữ liệu mẫu (<code>kBaseSeed = 42</code>), kết quả CSV/MD, 4 biểu đồ SVG, báo cáo và 4 bài LeetCode đều tái lập chỉ với: <code>.\run_demo.ps1</code>.</p>
+      <div class="meta">
+        <div><strong>Khuyến nghị:</strong> 3-Way Random cho nhiều trùng lặp &bull; MergeSort khi cần stable &bull; HeapSort/IntroSort (<code>std::sort</code>) khi cần bảo đảm O(n log n) tuyệt đối.</div>
+      </div>
+    </section>
+
+    <div class="footer-bar">
+      <span>Đề 5 (C++17) — Giải thuật đệ quy &amp; Phân tích QuickSort</span>
+      <span id="pageIndicator">1 / 15</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="go(-1)">&#9664; Trước</button>
+    <button onclick="go(1)">Sau &#9654;</button>
+    <button onclick="toggleFull()">Toàn màn hình (F)</button>
+    <button onclick="window.print()" style="background:#059669;border-color:#059669;">In / Xuất PDF</button>
+    <a href="../MO_TAI_DAY.html" style="color:#93c5fd;text-decoration:none;font-weight:600;">&#8592; Trang chủ</a>
+    <span style="opacity:0.75">Phím &larr; / &rarr; chuyển slide</span>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    const indicator = document.getElementById('pageIndicator');
+    function show(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, k) => s.classList.toggle('active', k === idx));
+      indicator.textContent = `${idx + 1} / ${slides.length}`;
+    }
+    function go(delta) { show(idx + delta); }
+    function toggleFull() {
+      const el = document.getElementById('deck');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') go(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(-1);
+      if (e.key.toLowerCase() === 'f') toggleFull();
+      if (e.key === 'Home') show(0);
+      if (e.key === 'End') show(slides.length - 1);
+    });
+  </script>
+</body>
+</html>
