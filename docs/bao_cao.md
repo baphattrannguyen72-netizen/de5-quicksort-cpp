@@ -1,10 +1,10 @@
 # BÁO CÁO ĐỀ TÀI 5: GIẢI THUẬT ĐỆ QUY VÀ PHÂN TÍCH QUICKSORT
 
 > **Thông tin nhóm** *(điền trước khi xuất PDF/nộp)*:
-> - **Số thứ tự nhóm:** `<STTNhom>`
-> - **Thành viên 1:** `Trần Nguyễn Bá Phát` — `<2551012013>`
-> - **Thành viên 2:** `<Đinh Quang Hiếu>` — `<2551012005>`
-> - **Thành viên 3:** `<Đặng Xuân Hoàng>` — `<2551012006>`
+> - **Số thứ tự nhóm:** `STTNhom`
+> - **Thành viên 1:** `Trần Nguyễn Bá Phát` — `2551012013`
+> - **Thành viên 2:** `<Đinh Quang Hiếu>` — `2551012005`
+> - **Thành viên 3:** `<Đặng Xuân Hoàng>` — `2551012006`
 > - **Mã commit nộp bài:** `<dán output của git rev-parse HEAD>`
 
 ---
