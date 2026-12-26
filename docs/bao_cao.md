@@ -5,7 +5,7 @@
 > - **Thành viên 1:** `Trần Nguyễn Bá Phát` — `2551012013`
 > - **Thành viên 2:** `Đinh Quang Hiếu` — `2551012005`
 > - **Thành viên 3:** `Đặng Xuân Hoàng` — `2551012006`
-> - **Mã commit nộp bài:** `<c9044706533181c6ccab0f68843a297010387bff>`
+> - **Mã commit nộp bài:** `c9044706533181c6ccab0f68843a297010387bff`
 
 ---
 
