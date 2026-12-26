@@ -1,11 +1,9 @@
 # BÁO CÁO ĐỀ TÀI 5: GIẢI THUẬT ĐỆ QUY VÀ PHÂN TÍCH QUICKSORT
-
-> **Thông tin nhóm** *(điền trước khi xuất PDF/nộp)*:
 > - **Số thứ tự nhóm:** `Nhóm 2`
 > - **Thành viên 1:** `Trần Nguyễn Bá Phát` — `2551012013`
 > - **Thành viên 2:** `Đinh Quang Hiếu` — `2551012005`
 > - **Thành viên 3:** `Đặng Xuân Hoàng` — `2551012006`
-> - **Mã commit nộp bài:** `0c0cec318e9762870bc6310cab2eaa23a1bbbebc`
+> - **Mã commit nộp bài:** `26e15e7f9b2b243362f130cbcba8760e061fda91`
 
 ---
 
